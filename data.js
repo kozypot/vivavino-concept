@@ -69,3 +69,337 @@ window.VV = [
   { id:'decantor-vacu-vin-cu-dop-ermetic', n:'Декантер Vacu Vin с пробкой', b:'Vacu Vin', v:'', p:1300, t:'a', d:'Стеклянный декантер с особой пробкой: аэрация и свежесть между бокалами.', k:'' },
   { id:'decantor-din-cristal-tritan-zwiesel-glas', n:'Декантер Zwiesel Glas, хрусталь Tritan', b:'Zwiesel', v:'', p:1400, t:'a', d:'Скульптурный декантер с технологией Drop Protect — наливает без капель.', k:'' }
 ];
+
+/* Romanian texts from vivavino.md itself */
+window.VV_RO = {
+ "falceri-prosecco-extra-dry": {
+  "d": "Falceri Prosecco Extra Dry este un vin spumant italian proaspăt și elegant, produs în regiunea Veneto. Obținut din struguri Glera selectați, se remarcă printr-o perlare fină, un echilibru plăcut între aciditate și o dulceață delicată pe final.",
+  "v": "0,75 l",
+  "k": "Măr Golden, piersică albă, pară și flori delicate de salcâm"
+ },
+ "falceri-prosecco-brut": {
+  "d": "Un Prosecco Brut proaspăt și mineral, cu un profil sec și bule fine, persistente. Ideal ca aperitiv sau alături de preparate ușoare din pește și fructe de mare.",
+  "v": "0,75 l",
+  "k": "Măr verde, citrice proaspete, coajă de lămâie și flori albe"
+ },
+ "falceri-moscato-spumante-dolce": {
+  "d": "Un vin spumant dulce și aromat, cu perlație lejeră și note bogate de fructe proaspete. Partenerul perfect pentru deserturi, produse de patiserie și platouri de fructe.",
+  "v": "0,75 l",
+  "k": "Piersică albă dulce, nectarină, flori de portocal și miere de albine"
+ },
+ "falceri-prosecco-rose-extra-dry": {
+  "d": "Un vin spumant rosé elegant, obținut din cupajul strugurilor Glera și Pinot Nero. Se remarcă prin nuanța sa roz delicată, perlația animată și notele vii de fructe roșii.",
+  "v": "0,75 l",
+  "k": "Fragă de pădure, coacăze roșii, petale de trandafir și rodie"
+ },
+ "lunardi-merlot-veneto-igt": {
+  "d": "Un vin roșu italian catifelat, cu corp mediu, provenit din regiunea Veneto. Oferă taninuri moi și arome bogate de fructe negre, potrivit pentru paste și cărnuri la grătar.",
+  "v": "0,75 l",
+  "k": "Prună coaptă, cireșe negre, mure și note fine de ierburi aromatice"
+ },
+ "casa-lunardi-prosecco": {
+  "d": "Un Prosecco vibrant și fructat, cu o aciditate bine echilibrată și perlare fină. Creat pentru aperitive lejere, brânzeturi proaspete și momente festive.",
+  "v": "0,75 l",
+  "k": "Măr verde proaspăt, pară Williams, flori de citrice și pepene galben"
+ },
+ "lunardi-sauvignon-blanc-veneto-igt": {
+  "d": "Un vin alb aromatic și proaspăt, cu un caracter vegetal și tropical intens. Oferă o aciditate revigorantă și un postgust curat.",
+  "v": "0,75 l",
+  "k": "Lemongrass, flori de soc, ardei verde și fructul pasiunii"
+ },
+ "riondo-garda-brut-spumante": {
+  "d": "Un vin spumant sec obținut din podgoriile din jurul Lacului Garda. Se caracterizează printr-o structură elegantă, perlare fină și o aciditate revigorantă.",
+  "v": "0,75 l",
+  "k": "Piersică albă, coajă de lămâie, măr verde și un accent fin de migdale"
+ },
+ "riondo-garda-frizzante": {
+  "d": "Un vin alb perlant ușor (frizzante), cu efervescență delicată și note aromatice proaspete. Foarte ușor de băut, ideal pentru zilele călduroase de vară.",
+  "v": "0,75 l",
+  "k": "Flori de citrice, pară aurie, lime și flori albe de câmp"
+ },
+ "montegradella-valpolicella-classico-superiore": {
+  "d": "Un vin roșu maturat în doage de stejar, provenit din zona istorică Valpolicella Classica. Prezintă o structură fermă, taninuri mătăsoase și arome complexe condimentate.",
+  "v": "0,75 l",
+  "k": "Prune uscate, vișine în alcool, cuișoare și vanilie fină"
+ },
+ "valpolicella-ripasso-superiore-07l": {
+  "d": "Obținut prin metoda tradițională \"ripasso\", prin refermentarea vinului pe tescovina strugurilor de Amarone. Un vin roșu plin, catifelat și intens aromat.",
+  "v": "0,75 l",
+  "k": "Gem de mure, cireșe negre, cacao și tutun fin"
+ },
+ "valpolicella-ripasso-superiore-15l": {
+  "d": "Obținut prin metoda tradițională \"ripasso\", prin refermentarea vinului pe tescovina strugurilor de Amarone. Un vin roșu plin, catifelat și intens aromat.",
+  "v": "1,5 l",
+  "k": "Gem de mure, cireșe negre, cacao și tutun fin"
+ },
+ "rius-amarone-della-valpolicella-15l": {
+  "d": "Un vin roșu italian de prestigiu, cu corp plin, prezentat într-o sticlă Magnum de 1,5 litri. Obținut din struguri parțial stafidiți prin metoda tradițională appassimento, oferă o profunzime remarcabilă, o textură catifelată și un postgust lung.",
+  "v": "1,5 l",
+  "k": "Dulceață de cireșe negre, smochine uscate, ciocolată neagră, tutun și scorțișoară"
+ },
+ "casalforte-rosato-3l": {
+  "d": "Un vin rosé italian proaspăt și revigorant într-un format generos de 3 litri. Perfect pentru petreceri și consum zilnic, cu arome intense de fructe de pădure și aciditate echilibrată.",
+  "v": "3 l",
+  "k": "Fragi proaspete, coacăze roșii, flori delicate de primăvară și grefă roz"
+ },
+ "casalforte-rosso-3l": {
+  "d": "Un vin roșu din Veneto bogat și armonios, prezentat în format de 3 litri. Oferă arome de fructe negre coapte, taninuri catifelate și o potrivire excelentă cu paste, pizza și fripturi.",
+  "v": "3 l",
+  "k": "Prune coapte, cireșe negre, mure și o notă fină de lemn dulce"
+ },
+ "casalforte-soave-3l": {
+  "d": "Un vin alb italian elegant și proaspăt din regiunea Soave, în format de 3 litri. Prezintă arome curate de citrice, note fine de flori albe și un final mineral revigorant.",
+  "v": "3 l",
+  "k": "Măr verde proaspăt, piersică albă, iasomie și un accent fin de migdale"
+ },
+ "cortebra-amarone-della-valpolicella-075l": {
+  "d": "Un Amarone della Valpolicella legendar, obținut din struguri stafidiți selectați. Oferă o culoare roșie-rubinie intensă, o structură puternică și arome bogate maturate în doage de stejar.",
+  "v": "0,75 l",
+  "k": "Prune uscate, lichior de cireșe, cacao, vanilie și condimente dulci"
+ },
+ "cortebra-amarone-riserva-075l": {
+  "d": "O ediție premium Riserva maturată pe o perioadă îndelungată. Oferă o concentrație excepțională, taninuri catifelate, note complexe balsamice și un postgust deosebit de lung.",
+  "v": "0,75 l",
+  "k": "Gem de cireșe negre, ciocolată amară, boabe de cafea, piele și smochine uscate"
+ },
+ "set-prahare-arte-bordeaux": {
+  "d": "Set de pahare din cristal premium, conceput special pentru vinuri roșii corpolente precum Bordeaux, Cabernet Sauvignon și Merlot. Cupa înaltă permite o aerare optimă și evidențiază aromele complexe de fructe.",
+  "v": "",
+  "n": "Set pahare Arte Bordeaux"
+ },
+ "a12-asolo-075l": {
+  "d": "Vin spumant Extra Brut din colinele Asolo, cu perlaj fin, note proaspete de măr verde și final sec, mineral.",
+  "v": "0,75 l",
+  "k": "Măr verde"
+ },
+ "a3-asolo-075l": {
+  "d": "Vin spumant Brut elegant, cu arome florale vibrante, note de piersică albă și aciditate echilibrată.",
+  "v": "0,75 l",
+  "k": "Piersică albă"
+ },
+ "alne-doc-075": {
+  "d": "Prosecco proaspăt și fructat, cu arome delicate de flori de salcâm și pere, ideal ca aperitiv.",
+  "v": "0,75 l",
+  "k": "Pere"
+ },
+ "alne-doc-15l-lemn": {
+  "d": "Sticlă Magnum de Prosecco Extra Dry proaspăt și fructat, prezentată într-o cutie cadou din lemn.",
+  "v": "1,5 l · în cutie de lemn",
+  "k": "Pere"
+ },
+ "alne-doc-15l-carton": {
+  "d": "Format Magnum de Prosecco Extra Dry cu note de fructe albe, ambalat în cutie cadou din carton.",
+  "v": "1,5 l · în cutie de carton",
+  "k": "Pere"
+ },
+ "alne-doc-3l-lemn": {
+  "d": "Sticlă impunătoare Jeroboam de 3 litri de Prosecco Extra Dry în ladă de lemn, perfectă pentru evenimente speciale.",
+  "v": "3 l · în ladă de lemn",
+  "k": "Pere"
+ },
+ "brunei-docg-075": {
+  "d": "Vin spumant Brut rafinat din podgoriile Valdobbiadene, cu note proaspete de citrice, măr verde și flori.",
+  "v": "0,75 l",
+  "k": "Citrice"
+ },
+ "brunei-docg-15l-karton": {
+  "d": "Format Magnum 1.5L de vin spumant prestigios Valdobbiadene Brut în cutie elegantă din carton.",
+  "v": "1,5 l · în cutie de carton",
+  "k": "Citrice"
+ },
+ "brunei-docg-3l-lemn": {
+  "d": "Sticlă Jeroboam de 3L de Valdobbiadene Superiore Brut, prezentată într-o cutie de lux din lemn.",
+  "v": "3 l · în ladă de lemn",
+  "k": "Citrice"
+ },
+ "brunei-docg-6l": {
+  "d": "Sticlă exclusivistă Methuselah de 6 litri de Valdobbiadene Superiore Brut pentru evenimente grandioase.",
+  "v": "6 l",
+  "k": "Citrice"
+ },
+ "brunei-docg-9l": {
+  "d": "Format rar Salmanazar de 9 litri de Valdobbiadene Superiore Brut, piesa centrală a petrecerilor de lux.",
+  "v": "9 l",
+  "k": "Citrice"
+ },
+ "calcera-075": {
+  "d": "Vin spumant Brut Nature dintr-o singură podgorie din Guia, cu mineralitate intensă și expresie pură a fructului.",
+  "v": "0,75 l",
+  "k": "Note florale, coajă de pâine"
+ },
+ "cartizze-superiore-075": {
+  "d": "Vin spumant Dry prestigios de pe colina Cartizze, cu textură catifelată și note de piersică coaptă și trandafir.",
+  "v": "0,75 l",
+  "k": "Piersică coaptă și trandafir"
+ },
+ "il-preciso-075l": {
+  "d": "Vin roșu liniștit bine structurat, cu arome bogate de fructe de pădure negre, condimente fine și taninuri catifelate.",
+  "v": "0,75 l",
+  "k": "Fructe de pădure negre"
+ },
+ "otreval-075": {
+  "d": "Vin spumant Extra Brut elegant de pe pantele abrupte Rive di Guia, cu perlaj fin, flori albe și prospețime crocantă.",
+  "v": "0,75 l",
+  "k": "Flori albe"
+ },
+ "otreval-15l-lemn": {
+  "d": "Format Magnum 1.5L de vin spumant Rive di Guia Extra Brut, ambalat într-o cutie de prezentare din lemn.",
+  "v": "1,5 l · în cutie de lemn",
+  "k": "Flori albe"
+ },
+ "paolo-vettoretti-ebrut": {
+  "d": "Cuvée-ul semnătură al familiei, un Extra Brut de o complexitate remarcabilă, cu spumă cremoasă și mineralitate fină.",
+  "v": "0,75 l",
+  "k": "Măr, pară, fructe albe coapte, flori albe"
+ },
+ "saomi-doc-02l": {
+  "d": "Sticlă individuală de 200 ml de Prosecco Extra Dry cu note vibrante de măr, pară și flori albe.",
+  "v": "0,2 l",
+  "k": "Măr, pară și flori albe"
+ },
+ "saomi-doc-075l": {
+  "d": "Prosecco Extra Dry clasic, cu efervescență vioaie, arome proaspete de livadă și gust catifelat, armonios.",
+  "v": "0,75 l",
+  "k": "Măr, pară și flori albe"
+ },
+ "saomi-doc-15l-lemn": {
+  "d": "Format Magnum 1.5L de Prosecco Saomi Extra Dry, prezentat într-o cutie rezistentă din lemn.",
+  "v": "1,5 l · în cutie de lemn",
+  "k": "Măr, pară și flori albe"
+ },
+ "saomi-doc-15l-carton": {
+  "d": "Format Magnum 1.5L de Prosecco Extra Dry armonios, ambalat într-o cutie cadou din carton.",
+  "v": "1,5 l · în cutie de carton",
+  "k": "Măr, pară și flori albe"
+ },
+ "saomi-doc-3l-lemn": {
+  "d": "Sticlă Jeroboam de 3 litri de Prosecco Saomi Extra Dry în cutie de lemn, ideală pentru petreceri și cadouri.",
+  "v": "3 l · în ladă de lemn",
+  "k": "Măr, pară și flori albe"
+ },
+ "serrai-075l": {
+  "d": "Vin spumant Extra Dry din Valdobbiadene, cu parfum floral delicat, pară coaptă și dulceață echilibrată.",
+  "v": "0,75 l",
+  "k": "Parfum floral delicat, pară coaptă și dulceață echilibrată"
+ },
+ "tittoni-075l": {
+  "d": "Vin spumant Dry expresiv din podgoriile Rive di Vidor, cu note bogate de fructe tropicale, citrice și final catifelat.",
+  "v": "0,75 l",
+  "k": "Fructe tropicale, citrice"
+ },
+ "tittoni-15l-docg-lemn": {
+  "d": "Format Magnum 1.5L de vin spumant aromat Tittoni Dry, prezentat într-o cutie cadou din lemn.",
+  "v": "1,5 l · în cutie de lemn",
+  "k": "Fructe tropicale, citrice"
+ },
+ "tittoni-docg-3l-lemn": {
+  "d": "Sticlă Jeroboam de 3 litri de vin spumant prestigios Rive di Vidor Dry în ladă de lux din lemn.",
+  "v": "3 l · în ladă de lemn",
+  "k": "Fructe tropicale, citrice"
+ },
+ "torse-doc-075l": {
+  "d": "Vin spumant Brut Rosé vibrant din Glera și Pinot Noir, cu arome proaspete de fragi și zmeură.",
+  "v": "0,75 l",
+  "k": "Arome proaspete de fragi și zmeură"
+ },
+ "pahar-pentru-vin-spumant-la-tordera": {
+  "d": "Pahar de degustare din cristal, care pune în valoare perlajul și aromele prosecco-ului.",
+  "v": "",
+  "n": "Pahar pentru vin spumant La Tordera"
+ },
+ "cutie-cadou-pentru-1-sticla-si-2-pahare": {
+  "d": "Cutie premium de prezentare concepută pentru a găzdui o sticlă de 0.75L și două pahare de degustare.",
+  "v": "",
+  "n": "Cutie cadou pentru 1 sticlă și 2 pahare"
+ },
+ "cutie-cadou-pentru-2-sticle-si-lumanare": {
+  "d": "Set de ambalaj cadou de lux conceput pentru două sticle de 0.75L alături de o lumânare parfumată.",
+  "v": "",
+  "n": "Cutie cadou pentru 2 sticle și lumânare"
+ },
+ "cutie-cadou-din-carton-pentru-sticla-075l-doc": {
+  "d": "Cutie cadou de protecție din carton inscripționată, potrivită pentru o sticlă standard de 0.75L Prosecco DOC.",
+  "v": "",
+  "n": "Cutie cadou din carton pentru sticlă 0.75L DOC"
+ },
+ "cutie-cadou-din-carton-pentru-1-sticla-docg": {
+  "d": "Cutie cadou elegantă din carton inscripționată, dimensionată pentru o sticlă de 0.75L Prosecco Superiore DOCG.",
+  "v": "",
+  "n": "Cutie cadou din carton pentru 1 sticlă DOCG"
+ },
+ "frapiera-metalica-la-tordera-1-sticla": {
+  "d": "Frapieră rezistentă din metal pentru vin, concepută pentru a menține o sticlă de vin spumant la temperatura ideală.",
+  "v": "1 sticlă",
+  "n": "Frapieră metalică La Tordera (1 sticlă)"
+ },
+ "frapiera-alba-din-acril-la-tordera-1-sticla": {
+  "d": "Frapieră ușoară din acril alb pentru răcirea elegantă a unei singure sticle de 0.75L.",
+  "v": "1 sticlă",
+  "n": "Frapieră albă din acril La Tordera (1 sticlă)"
+ },
+ "frapiera-din-acril-la-tordera-4-sticle": {
+  "d": "Frapieră de mare capacitate din acril inscripționat, capabilă să găzduiască până la patru sticle de vin spumant.",
+  "v": "4 sticle",
+  "n": "Frapieră din acril La Tordera (4 sticle)"
+ },
+ "lumanare-parfumata-la-tordera": {
+  "d": "Lumânare aromatică artizanală inspirată de notele florale și fructate delicate ale podgoriilor din Valdobbiadene.",
+  "v": "",
+  "n": "Lumânare parfumată La Tordera"
+ },
+ "dop-ermetic-pentru-vin-spumant-la-tordera": {
+  "d": "Dop ermetic cu sistem de etanșare sub presiune care păstrează bulele și prospețimea după deschidere.",
+  "v": "",
+  "n": "Dop ermetic pentru vin spumant La Tordera"
+ },
+ "lada-din-lemn-la-tordera-6-sticle": {
+  "d": "Ladă rezistentă din lemn inscripționat, concepută pentru depozitarea sau oferirea cadou a șase sticle de 0.75L.",
+  "v": "",
+  "n": "Ladă din lemn La Tordera (6 sticle)"
+ },
+ "pahare-de-vin-rona-arte-burgundy": {
+  "d": "Pahare din cristal cu cupa largă, care concentrează aromele delicate de Pinot Noir și ale vinurilor roșii aromate.",
+  "v": "",
+  "n": "Pahare de vin Rona Arte Burgundy"
+ },
+ "rona-arte-universal-wine-glasses-440ml": {
+  "d": "Pahare versatile din cristal de 440 ml, echilibrate atât pentru vinuri albe proaspete, cât și pentru vinuri roșii ușoare.",
+  "v": "440 ml",
+  "n": "Pahare universale Rona Arte 440 ml"
+ },
+ "pahare-pentru-vin-rosu-zwiesel-glas-set-de-2": {
+  "d": "Set de două pahare din cristal Tritan rezistent la spargere, create pentru dezvoltarea optimă a buchetului vinurilor roșii.",
+  "v": "",
+  "n": "Pahare pentru vin roșu Zwiesel Glas (Set de 2)"
+ },
+ "pahare-de-vin-zwiesel-glas-set-de-4": {
+  "d": "Set de patru pahare de vin din cristal Tritan strălucitor, ce îmbină eleganța clasică cu o durabilitate excepțională.",
+  "v": "",
+  "n": "Pahare de vin Zwiesel Glas (Set de 4)"
+ },
+ "pahare-premium-de-vin-zwiesel-glas-set-de-6": {
+  "d": "Set complet de șase pahare din cristal Tritan de calitate profesională pentru degustări rafinate.",
+  "v": "",
+  "n": "Pahare premium de vin Zwiesel Glas (Set de 6)"
+ },
+ "pahare-pentru-vin-alb-zwiesel-glas-set-de-6": {
+  "d": "Set de șase pahare zvelte din cristal Tritan, concepute pentru a păstra aciditatea proaspătă și aromele vinurilor albe.",
+  "v": "",
+  "n": "Pahare pentru vin alb Zwiesel Glas (Set de 6)"
+ },
+ "decantor-de-vin-din-cristal-rona": {
+  "d": "Decantor din cristal cu bază largă, conceput pentru oxigenarea vinurilor tinere și separarea sedimentelor la vinurile maturate.",
+  "v": "",
+  "n": "Decantor de vin din cristal Rona"
+ },
+ "decantor-vacu-vin-cu-dop-ermetic": {
+  "d": "Decantor elegant din sticlă prevăzut cu un dop special pentru aerarea vinului și păstrarea prospețimii între serviri.",
+  "v": "",
+  "n": "Decantor Vacu Vin cu dop ermetic"
+ },
+ "decantor-din-cristal-tritan-zwiesel-glas": {
+  "d": "Decantor sculptural din cristal Tritan cu tehnologie Drop Protect pentru turnare fără picături și aerare optimă.",
+  "v": "",
+  "n": "Decantor din cristal Tritan Zwiesel Glas"
+ }
+};

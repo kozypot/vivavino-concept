@@ -6,41 +6,41 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0D0809">
 <meta name="color-scheme" content="dark">
-<title>VivaVino — всё начинается с игристого · черновик дизайна</title>
+<title>VivaVino — всё начинается с игристого</title>
 <meta name="description" content="Итальянские вина и бар в центре Кишинёва. Просекко La Tordera, Falceri, амароне, бокалы и подарки.">
 <meta property="og:title" content="VivaVino — всё начинается… с игристого">
-<meta property="og:description" content="Черновик нового сайта: итальянские вина и бар на Щусева, 56.">
-<meta property="og:image" content="https://kozypot.github.io/vivavino-concept/og.jpg">
+<meta property="og:description" content="Итальянские вина и бар в центре Кишинёва, Щусева, 56.">
+<meta property="og:image" content="https://kozypot.github.io/vivavino-concept/og.jpg?v=5">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://kozypot.github.io/vivavino-concept/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-glass.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="preload" as="image" href="img/reel/001.webp">
 </head>
-<body>
+<body class="reel-page">
 
 <!-- 18+ (обязательно для магазина алкоголя) -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q">
   <div class="gate-in">
     <img src="img/logo.svg" alt="VivaVino" class="gate-logo" width="300" height="300">
-    <p class="gate-q" id="gate-q">Вам уже есть 18 лет?</p>
+    <p class="gate-q" id="gate-q" data-ro="Ai împlinit 18 ani?">Вам уже есть 18 лет?</p>
     <div class="gate-btns">
-      <button class="btn gold" data-yes>Да, открываем</button>
-      <button class="btn ghost" data-no>Нет</button>
+      <button class="btn gold" data-yes data-ro="Da, deschidem">Да, открываем</button>
+      <button class="btn ghost" data-no data-ro="Nu">Нет</button>
     </div>
-    <p class="gate-no" hidden>Тогда возвращайтесь, когда исполнится 18 🙂</p>
+    <button class="lang gate-lang" type="button" data-lang></button>
+    <p class="gate-no" hidden data-ro="Atunci revino când împlinești 18 🙂">Тогда возвращайтесь, когда исполнится 18 🙂</p>
   </div>
 </div>
 
-<canvas id="fizz" aria-hidden="true"></canvas>
-
 <header class="top" id="top">
-  <a href="#" class="brand" aria-label="VivaVino — наверх"><img src="img/logo-glass.svg" alt="" width="34" height="34"><span>VivaVino</span></a>
-  <nav class="nav"><a href="#sparkling">Игристое</a><a href="#catalog">Каталог</a><a href="#bar">Бар</a><a href="#contacts">Контакты</a></nav>
-  <button class="cart-btn" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></svg><b id="cartN">0</b></button>
+  <a href="#" class="brand" aria-label="VivaVino — наверх" data-ro-aria-label="VivaVino — sus"><img src="img/logo-glass.svg" alt="" width="34" height="34"><span>VivaVino</span></a>
+  <nav class="nav"><a href="#sparkling" data-ro="Spumante">Игристое</a><a href="#catalog" data-ro="Catalog">Каталог</a><a href="#bar" data-ro="Bar">Бар</a><a href="#contacts" data-ro="Contacte">Контакты</a></nav>
+  <div class="top-right"><button class="lang" type="button" data-lang></button><button class="cart-btn" id="cartBtn" aria-label="Корзина" data-ro-aria-label="Coș"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></svg><b id="cartN">0</b></button></div>
 </header>
 
 <main>
@@ -48,107 +48,39 @@
 <!-- 1. САБРАЖ -->
 <section class="pop" id="pop">
   <div class="scene">
-    <div class="glow" aria-hidden="true"></div>
-    <h1 class="title"><span class="line1"><em>Всё начинается…</em></span> <span class="line2"><em>…с игристого</em></span></h1>
-    <p class="where">Итальянские вина и&nbsp;бар · Щусева,&nbsp;56</p>
-    <svg class="bottle" viewBox="0 0 400 900" aria-hidden="true">
-      <defs>
-        <linearGradient id="gGlass" x1="0" x2="1">
-          <stop offset="0" stop-color="#050807"/><stop offset=".22" stop-color="#1b2a22"/><stop offset=".34" stop-color="#3d5a49"/><stop offset=".42" stop-color="#16231c"/><stop offset=".8" stop-color="#0a110d"/><stop offset="1" stop-color="#020403"/>
-        </linearGradient>
-        <linearGradient id="gFoil" x1="0" x2="1">
-          <stop offset="0" stop-color="#6b4a1c"/><stop offset=".25" stop-color="#d8b36a"/><stop offset=".38" stop-color="#fff0c4"/><stop offset=".5" stop-color="#c99a4c"/><stop offset=".85" stop-color="#7d5822"/><stop offset="1" stop-color="#4b3210"/>
-        </linearGradient>
-        <linearGradient id="gCork" x1="0" x2="1">
-          <stop offset="0" stop-color="#8b6440"/><stop offset=".35" stop-color="#e0bf91"/><stop offset=".6" stop-color="#c49a68"/><stop offset="1" stop-color="#7a5532"/>
-        </linearGradient>
-        <linearGradient id="gSteel" x1="0" x2="1">
-          <stop offset="0" stop-color="#5d6268"/><stop offset=".3" stop-color="#f3f5f7"/><stop offset=".55" stop-color="#b9bec4"/><stop offset="1" stop-color="#474b50"/>
-        </linearGradient>
-        <linearGradient id="gLabel" x1="0" x2="1">
-          <stop offset="0" stop-color="#3b0a0f"/><stop offset=".35" stop-color="#8e1520"/><stop offset=".5" stop-color="#b5121b"/><stop offset="1" stop-color="#2c0609"/>
-        </linearGradient>
-      </defs>
-      <!-- glass: neck + shoulders; the body runs far past the viewBox so a tilted bottle still leaves the screen -->
-      <path d="M152 214 C150 330 150 420 140 500 C128 590 60 640 52 760 L52 1800 L348 1800 L348 760 C340 640 272 590 260 500 C250 420 250 330 248 214 Z" fill="url(#gGlass)"/>
-      <path d="M176 230 C174 360 172 450 164 520" stroke="rgba(255,255,255,.22)" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <!-- neck label with the brand -->
-      <path d="M118 640 C150 620 250 620 282 640 L300 760 C240 740 160 740 100 760 Z" fill="url(#gLabel)"/>
-      <text x="200" y="712" text-anchor="middle" class="b-word">vivavino</text>
-      <!-- foil: peeled off together with the cage, the neck is bare for the blade -->
-      <g class="foil" id="foil">
-        <path d="M151 216 L249 216 L258 410 C230 424 170 424 142 410 Z" fill="url(#gFoil)"/>
-        <path d="M150 300 C180 310 220 310 252 300 M148 352 C180 362 222 362 255 352" stroke="rgba(80,50,10,.35)" stroke-width="2" fill="none"/>
-      </g>
-      <!-- clean cut left on the neck after the strike (also marks where the foam comes out) -->
-      <ellipse class="cut" id="cut" cx="200" cy="214" rx="48" ry="6" fill="none" stroke="rgba(255,250,235,.7)" stroke-width="2"/>
-      <!-- the sabre: lies flat along the upper side of the neck and runs up into the lip -->
-      <g class="saber" id="saber">
-        <path d="M253 600 L253 196 C253 174 262 156 280 138 C292 180 296 250 295 330 C293 450 287 530 283 600 Z" fill="url(#gSteel)"/>
-        <path d="M268 586 C273 480 277 340 273 205" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"/>
-        <rect x="255" y="608" width="26" height="132" rx="11" fill="#2a1810"/>
-        <path d="M256 634 L280 624 M256 662 L280 652 M256 690 L280 680 M256 718 L280 708" stroke="#c99a4c" stroke-width="2.5"/>
-        <!-- crossguard and the knuckle bow that make it a sabre -->
-        <path d="M286 604 C348 622 358 718 276 752" stroke="url(#gFoil)" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M240 612 C246 598 262 598 272 598 L300 598 C308 598 308 612 300 612 L256 612 C250 612 244 618 240 612 Z" fill="url(#gFoil)"/>
-        <circle cx="268" cy="750" r="14" fill="url(#gFoil)"/>
-      </g>
-      <!-- the head that flies off: lip of the neck + cork -->
-      <g class="cork" id="cork">
-        <path d="M152 150 L248 150 L248 216 L152 216 Z" fill="url(#gGlass)"/>
-        <rect x="140" y="146" width="120" height="24" rx="10" fill="url(#gGlass)"/>
-        <path d="M150 152 L250 152" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M174 174 L174 212" stroke="rgba(255,255,255,.22)" stroke-width="7" stroke-linecap="round"/>
-        <path d="M166 148 L166 118 C166 98 180 88 200 88 C220 88 234 98 234 118 L234 148 Z" fill="url(#gCork)"/>
-        <text x="200" y="128" text-anchor="middle" class="c-word">vv</text>
-      </g>
-      <!-- the wire cage with their signature heart, comes off first -->
-      <g class="cage" id="cage">
-        <ellipse cx="200" cy="88" rx="37" ry="10" fill="url(#gFoil)"/>
-        <path d="M170 94 L150 168 M230 94 L250 168" stroke="#d9c39a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <path d="M142 170 C170 180 230 180 258 170" stroke="#d9c39a" stroke-width="4" fill="none"/>
-        <path d="M200 170 C168 146 150 126 156 104 C162 84 190 84 200 106 C210 84 238 84 244 104 C250 126 232 146 200 170 Z" stroke="#f4e2b4" stroke-width="5" fill="none" stroke-linejoin="round"/>
-        <path class="twist" d="M146 172 C128 178 122 194 132 202 C142 210 154 202 146 192" stroke="#e9d4a8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </g>
-      <!-- mousse that stays on the open neck after the strike -->
-      <g class="crown" fill="#fff7e6">
-        <circle cx="168" cy="208" r="17"/><circle cx="192" cy="198" r="23"/><circle cx="218" cy="203" r="19"/><circle cx="238" cy="212" r="12"/>
-        <circle cx="180" cy="178" r="13"/><circle cx="207" cy="172" r="16"/><circle cx="195" cy="150" r="9"/><circle cx="221" cy="150" r="6"/>
-        <circle cx="156" cy="226" r="8"/><circle cx="153" cy="246" r="5"/><circle cx="244" cy="232" r="6"/>
-      </g>
-      <!-- glint at the moment of the strike -->
-      <path class="spark" d="M255 112 L261 154 L300 160 L261 166 L255 208 L249 166 L210 160 L249 154 Z" fill="#fff8e6"/>
-    </svg>
+    <div class="reel"><canvas id="reelCv" width="720" height="1176" role="img" aria-label="Сабраж в VivaVino: бутылку игристого открывают саблей" data-ro-aria-label="Sabraj la VivaVino: o sticlă de spumant deschisă cu sabia"></canvas></div>
+    <h1 class="title"><span class="line1"><em data-ro="Totul începe…">Всё начинается…</em></span> <span class="line2"><em data-ro="…cu prosecco">…с игристого</em></span></h1>
+    <p class="where" data-ro="Vinuri italiene și&nbsp;bar · Șciusev,&nbsp;56">Итальянские вина и&nbsp;бар · Щусева,&nbsp;56</p>
     <div class="after">
-      <p class="sub">Итальянские вина и&nbsp;бар в&nbsp;центре Кишинёва</p>
-      <p class="ctas"><a class="btn gold" href="#catalog">Выбрать вино</a><a class="btn ghost" href="#bar">Наш бар</a></p>
+      <p class="sub" data-ro="Vinuri italiene și&nbsp;bar în&nbsp;centrul Chișinăului">Итальянские вина и&nbsp;бар в&nbsp;центре Кишинёва</p>
+      <p class="ctas"><a class="btn gold" href="#catalog" data-ro="Alege un vin">Выбрать вино</a><a class="btn ghost" href="#bar" data-ro="Barul nostru">Наш бар</a></p>
     </div>
-    <p class="hint" id="hint"><span>Ведите вниз — откроем саблей</span><i aria-hidden="true"></i></p>
+    <p class="hint" id="hint"><span data-ro="Derulează — deschidem cu sabia">Листайте — откроем саблей</span><i aria-hidden="true"></i></p>
   </div>
 </section>
 
 <!-- производители -->
-<div class="makers" aria-label="Производители">
-  <div class="track"><span>La Tordera</span><span>Falceri</span><span>Lunardi</span><span>Riondo</span><span>Casalforte</span><span>Cortebra</span><span>Montegradella</span><span>La Tordera</span><span>Falceri</span><span>Lunardi</span><span>Riondo</span><span>Casalforte</span><span>Cortebra</span><span>Montegradella</span></div>
-</div>
+<ul class="makers" aria-label="Производители" data-ro-aria-label="Producători">
+  <li>La Tordera</li><li>Sartori</li><li>Collis</li><li>Falceri</li><li>Lunardi</li><li>Riondo</li><li>Casalforte</li>
+</ul>
 
 <!-- 2. ИГРИСТОЕ -->
 <section class="sparkling" id="sparkling">
   <div class="wrap">
     <p class="eyebrow">Prosecco · Valdobbiadene · Asolo</p>
-    <h2>Игристое<br><em>из&nbsp;Венето</em></h2>
-    <p class="lead">Сердце нашей винотеки — просекко La&nbsp;Tordera и&nbsp;Falceri. От&nbsp;маленькой бутылочки на&nbsp;одного до&nbsp;салманазара на&nbsp;9&nbsp;литров.</p>
+    <h2 data-ro="Spumante<br><em>din&nbsp;Veneto</em>">Игристое<br><em>из&nbsp;Венето</em></h2>
+    <p class="lead" data-ro="Inima vinotecii noastre este prosecco La&nbsp;Tordera și&nbsp;Falceri. De&nbsp;la sticluța pentru unul până la&nbsp;salmanazarul de&nbsp;9&nbsp;litri.">Сердце нашей винотеки — просекко La&nbsp;Tordera и&nbsp;Falceri. От&nbsp;маленькой бутылочки на&nbsp;одного до&nbsp;салманазара на&nbsp;9&nbsp;литров.</p>
   </div>
   <div class="rail" id="rail"></div>
-  <div class="wrap rail-nav"><button type="button" data-rail="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rail="1" aria-label="Дальше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="wrap rail-nav"><button type="button" data-rail="-1" aria-label="Назад" data-ro-aria-label="Înapoi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rail="1" aria-label="Дальше" data-ro-aria-label="Înainte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <!-- 4б. ПОДБОР -->
 <section class="pick" id="pick">
   <div class="wrap">
-    <p class="eyebrow">Не знаете, что выбрать?</p>
-    <h2>Подберём<br><em>за&nbsp;10&nbsp;секунд</em></h2>
-    <div class="occ" id="occ" role="group" aria-label="Повод"></div>
+    <p class="eyebrow" data-ro="Nu știi ce să alegi?">Не знаете, что выбрать?</p>
+    <h2 data-ro="Alegem<br><em>în&nbsp;10&nbsp;secunde</em>">Подберём<br><em>за&nbsp;10&nbsp;секунд</em></h2>
+    <div class="occ" id="occ" role="group" aria-label="Повод" data-ro-aria-label="Ocazia"></div>
     <div class="picks" id="picks" aria-live="polite"></div>
   </div>
 </section>
@@ -156,9 +88,9 @@
 <!-- 5. КАТАЛОГ -->
 <section class="catalog" id="catalog">
   <div class="wrap">
-    <p class="eyebrow dark">Винотека</p>
-    <h2>Каталог</h2>
-    <div class="chips" id="chips" role="group" aria-label="Фильтр каталога"></div>
+    <p class="eyebrow dark" data-ro="Vinotecă">Винотека</p>
+    <h2 data-ro="Catalog">Каталог</h2>
+    <div class="chips" id="chips" role="group" aria-label="Фильтр каталога" data-ro-aria-label="Filtru catalog"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -166,10 +98,10 @@
 <!-- 2б. ФОРМАТЫ -->
 <section class="sizes" id="sizes">
   <div class="wrap">
-    <p class="eyebrow">Форматы</p>
-    <h2>От пикколо<br><em>до&nbsp;салманазара</em></h2>
-    <p class="lead">Нажмите на бутылку. Самая большая у&nbsp;нас — 9&nbsp;литров, это 12 обычных бутылок.</p>
-    <div class="lineup" id="lineup" role="group" aria-label="Размеры бутылок"></div>
+    <p class="eyebrow" data-ro="Formate">Форматы</p>
+    <h2 data-ro="De la piccolo<br><em>la&nbsp;salmanazar</em>">От пикколо<br><em>до&nbsp;салманазара</em></h2>
+    <p class="lead" data-ro="Apasă pe o sticlă. Cea mai mare are 9&nbsp;litri, cât 12 sticle obișnuite.">Нажмите на бутылку. Самая большая у&nbsp;нас — 9&nbsp;литров, это 12 обычных бутылок.</p>
+    <div class="lineup" id="lineup" role="group" aria-label="Размеры бутылок" data-ro-aria-label="Mărimile sticlelor"></div>
     <div class="size-info" id="sizeInfo" aria-live="polite"></div>
   </div>
 </section>
@@ -178,19 +110,19 @@
 <section class="bar" id="bar">
   <div class="wrap bar-grid">
     <div class="bar-txt">
-      <p class="eyebrow">Щусева, 56</p>
-      <h2>Наш бар<br><em>для&nbsp;медленных вечеров</em></h2>
-      <p class="lead">Уютное место прямо в&nbsp;центре города. Приходите выпить бокал в&nbsp;правильной атмосфере и&nbsp;в&nbsp;правильной компании — а&nbsp;понравившуюся бутылку заберите домой.</p>
+      <p class="eyebrow" data-ro="Șciusev, 56">Щусева, 56</p>
+      <h2 data-ro="Barul nostru<br><em>pentru&nbsp;seri tihnite</em>">Наш бар<br><em>для&nbsp;медленных вечеров</em></h2>
+      <p class="lead" data-ro="Un loc primitor chiar în&nbsp;centrul orașului. Vino la&nbsp;un pahar într-o atmosferă bună și&nbsp;în&nbsp;companie bună, iar sticla care ți-a plăcut ia-o acasă.">Уютное место прямо в&nbsp;центре города. Приходите выпить бокал в&nbsp;правильной атмосфере и&nbsp;в&nbsp;правильной компании — а&nbsp;понравившуюся бутылку заберите домой.</p>
       <ul class="facts">
-        <li><b>Италия</b><span>только итальянские вина</span></li>
-        <li><b>9&nbsp;л</b><span>самая большая бутылка</span></li>
-        <li><b>18+</b><span>только для взрослых</span></li>
+        <li><b data-ro="Italia">Италия</b><span data-ro="doar vinuri italiene">только итальянские вина</span></li>
+        <li><b data-ro="9&nbsp;l">9&nbsp;л</b><span data-ro="cea mai mare sticlă">самая большая бутылка</span></li>
+        <li><b>18+</b><span data-ro="doar pentru adulți">только для взрослых</span></li>
       </ul>
     </div>
     <div class="bar-photos">
-      <figure class="ph a"><img src="img/bar1.webp" alt="Барная стойка VivaVino" loading="lazy" width="1100" height="826"></figure>
-      <figure class="ph b"><img src="img/bar3.webp" alt="Красные полки с вином" loading="lazy" width="960" height="1280"></figure>
-      <figure class="ph c"><img src="img/bar2.webp" alt="Зал бара" loading="lazy" width="959" height="1280"></figure>
+      <figure class="ph a"><img src="img/bar1.webp" alt="Барная стойка VivaVino" data-ro-alt="Barul VivaVino" loading="lazy" width="1100" height="826"></figure>
+      <figure class="ph b"><img src="img/bar3.webp" alt="Красные полки с вином" data-ro-alt="Rafturi roșii cu vin" loading="lazy" width="960" height="1280"></figure>
+      <figure class="ph c"><img src="img/bar2.webp" alt="Зал бара" data-ro-alt="Sala barului" loading="lazy" width="959" height="1280"></figure>
     </div>
   </div>
 </section>
@@ -198,9 +130,9 @@
 <!-- 4. ВЕЧЕР ДЛЯ СВОИХ -->
 <section class="evening">
   <div class="wrap">
-    <h2>Соберите своих —<br><em>мы&nbsp;откроем</em></h2>
-    <p class="lead">Дегустация, день рождения или вечер для коллег. Расскажите, сколько вас и&nbsp;когда, — подберём вина и&nbsp;накроем.</p>
-    <p class="ctas"><a class="btn gold" href="https://t.me/+37369303069" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069">Позвонить</a></p>
+    <h2 data-ro="Adună-i pe ai tăi,<br><em>noi&nbsp;deschidem</em>">Соберите своих&nbsp;—<br><em>мы&nbsp;откроем</em></h2>
+    <p class="lead" data-ro="Degustare, zi de naștere sau o seară cu colegii. Spune-ne câți sunteți și&nbsp;când, iar noi alegem vinurile.">Дегустация, день рождения или вечер для коллег. Расскажите, сколько вас и&nbsp;когда, — подберём вина под ваш вечер.</p>
+    <p class="ctas"><a class="btn gold" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Scrie pe Telegram">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069" data-ro="Sună-ne">Позвонить</a></p>
   </div>
 </section>
 
@@ -208,21 +140,21 @@
 <section class="contacts" id="contacts">
   <div class="wrap c-grid">
     <div>
-      <p class="eyebrow">Приходите</p>
-      <h2>Кишинёв,<br><em>ул.&nbsp;Щусева,&nbsp;56</em></h2>
-      <p class="lead">Часы работы меняются по&nbsp;сезону — актуальные всегда в&nbsp;нашем Instagram и&nbsp;по&nbsp;телефону.</p>
+      <p class="eyebrow" data-ro="Te așteptăm">Приходите</p>
+      <h2 data-ro="Chișinău,<br><em>str.&nbsp;Șciusev,&nbsp;56</em>">Кишинёв,<br><em>ул.&nbsp;Щусева,&nbsp;56</em></h2>
+      <p class="lead" data-ro="Programul îl afli la&nbsp;telefon sau pe&nbsp;Instagram.">Часы работы подскажем по&nbsp;телефону и&nbsp;в&nbsp;Instagram.</p>
     </div>
     <div class="c-links">
-      <a href="tel:+37369303069"><span>Телефон</span><b>+373 693 03 069</b></a>
-      <a href="https://t.me/+37369303069" target="_blank" rel="noopener"><span>Telegram</span><b>Заказать и спросить</b></a>
+      <a href="tel:+37369303069"><span data-ro="Telefon">Телефон</span><b>+373 693 03 069</b></a>
+      <a href="https://t.me/+37369303069" target="_blank" rel="noopener"><span>Telegram</span><b data-ro="Comandă sau întreabă">Заказать и спросить</b></a>
       <a href="https://www.instagram.com/_vivavino/" target="_blank" rel="noopener"><span>Instagram</span><b>@_vivavino</b></a>
-      <a href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener"><span>Карта</span><b>Построить маршрут</b></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener"><span data-ro="Hartă">Карта</span><b data-ro="Vezi traseul">Построить маршрут</b></a>
     </div>
   </div>
   <footer class="foot wrap">
     <img src="img/logo.svg" alt="VivaVino — всё начинается… с игристого" width="220" height="220" loading="lazy">
-    <p class="warn">Чрезмерное употребление алкоголя вредит вашему здоровью. 18+</p>
-    <p class="draft">Черновик дизайна · RU · RO · EN появятся в рабочей версии</p>
+    <p class="warn" data-ro="Consumul excesiv de alcool dăunează sănătății. 18+">Чрезмерное употребление алкоголя вредит вашему здоровью. 18+</p>
+    <p class="draft" data-ro="Variantă de lucru a site-ului">Черновик дизайна</p>
   </footer>
 </section>
 
@@ -231,14 +163,14 @@
 <!-- корзина -->
 <div class="sheet" id="cart" aria-hidden="true">
   <div class="sheet-bg" data-close></div>
-  <div class="sheet-in" role="dialog" aria-label="Корзина">
-    <button class="x" data-close aria-label="Закрыть">×</button>
-    <h3>Корзина</h3>
+  <div class="sheet-in" role="dialog" aria-label="Корзина" data-ro-aria-label="Coș">
+    <button class="x" data-close aria-label="Закрыть" data-ro-aria-label="Închide">×</button>
+    <h3 data-ro="Coșul tău">Корзина</h3>
     <ul class="c-items" id="cItems"></ul>
-    <div class="c-total"><span>Итого</span><b id="cTotal">0 лей</b></div>
+    <div class="c-total"><span data-ro="Total">Итого</span><b id="cTotal">0 лей</b></div>
     <div class="c-send" id="cSend">
-      <a class="btn gold wide" id="checkout" href="https://t.me/+37369303069" target="_blank" rel="noopener">Отправить заказ в Telegram</a>
-      <a class="btn ghost wide" href="tel:+37369303069">Заказать по телефону</a>
+      <a class="btn gold wide" id="checkout" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Trimite comanda pe Telegram">Отправить заказ в Telegram</a>
+      <a class="btn ghost wide" href="tel:+37369303069" data-ro="Comandă prin telefon">Заказать по телефону</a>
       <p class="c-note" id="cNote" role="status" hidden></p>
     </div>
   </div>
@@ -248,7 +180,7 @@
 <div class="sheet" id="item" aria-hidden="true">
   <div class="sheet-bg" data-close></div>
   <div class="sheet-in item-in" role="dialog" aria-labelledby="iName">
-    <button class="x" data-close aria-label="Закрыть">×</button>
+    <button class="x" data-close aria-label="Закрыть" data-ro-aria-label="Închide">×</button>
     <div class="i-pic"><img id="iImg" alt=""></div>
     <div class="i-txt">
       <p class="i-brand" id="iBrand"></p>
@@ -256,23 +188,23 @@
       <p class="i-vol" id="iVol"></p>
       <p class="i-desc" id="iDesc"></p>
       <p class="i-notes" id="iNotes"></p>
-      <div class="i-buy"><b id="iPrice"></b><button class="btn gold" id="iAdd">В корзину</button></div>
+      <div class="i-buy"><b id="iPrice"></b><button class="btn gold" id="iAdd" data-ro="Adaugă în coș">В корзину</button></div>
     </div>
   </div>
 </div>
 
 <!-- меню на телефоне и планшете: появляется после сабража -->
-<nav class="dock" id="dock" aria-label="Быстрые ссылки">
-  <a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v5c0 1.5 2 2.5 2 5v7a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-7c0-2.500 2-3.500 2-5V3ZM8 14h8"/></svg>Каталог</a>
-  <a href="#bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10c0 6-2 9-5 9S7 9 7 3Zm5 9v9m-4 0h8"/></svg>Бар</a>
-  <button type="button" id="dockCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.200 11.200a2 2 0 0 1-2 1.800H9.200a2 2 0 0 1-2-1.800L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></svg>Корзина<b id="dockN">0</b></button>
-  <a href="tel:+37369303069"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.500 4.500-2.200 1.600a12 12 0 0 0 5.600 5.600l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4Z"/></svg>Позвонить</a>
-  <a href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Zm0-9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg>Маршрут</a>
+<nav class="dock" id="dock" aria-label="Быстрые ссылки" data-ro-aria-label="Linkuri rapide">
+  <a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v5c0 1.5 2 2.5 2 5v7a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-7c0-2.500 2-3.500 2-5V3ZM8 14h8"/></svg><span data-ro="Catalog">Каталог</span></a>
+  <a href="#bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10c0 6-2 9-5 9S7 9 7 3Zm5 9v9m-4 0h8"/></svg><span data-ro="Bar">Бар</span></a>
+  <button type="button" id="dockCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.200 11.200a2 2 0 0 1-2 1.800H9.200a2 2 0 0 1-2-1.800L6 7Zm3 0V6a3 3 0 0 1 6 0v1"/></svg><span data-ro="Coș">Корзина</span><b id="dockN">0</b></button>
+  <a href="tel:+37369303069"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.500 4.500-2.200 1.600a12 12 0 0 0 5.600 5.600l1.600-2.200L20 15v4a1.500 1.500 0 0 1-1.600 1.500C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4Z"/></svg><span data-ro="Sună">Позвонить</span></a>
+  <a href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Zm0-9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg><span data-ro="Traseu">Маршрут</span></a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=4"></script>
-<script src="main.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
