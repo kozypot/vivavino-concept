@@ -10,6 +10,10 @@
 <meta name="description" content="Итальянские вина и бар в центре Кишинёва. Просекко La Tordera, Falceri, амароне, бокалы и подарки.">
 <meta property="og:title" content="VivaVino — всё начинается… с игристого">
 <meta property="og:description" content="Черновик нового сайта: итальянские вина и бар на Щусева, 56.">
+<meta property="og:image" content="https://kozypot.github.io/vivavino-concept/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kozypot.github.io/vivavino-concept/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-glass.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +45,7 @@
 
 <main>
 
-<!-- 1. ПРОБКА -->
+<!-- 1. САБРАЖ -->
 <section class="pop" id="pop">
   <div class="scene">
     <div class="glow" aria-hidden="true"></div>
@@ -58,6 +62,9 @@
         <linearGradient id="gCork" x1="0" x2="1">
           <stop offset="0" stop-color="#8b6440"/><stop offset=".35" stop-color="#e0bf91"/><stop offset=".6" stop-color="#c49a68"/><stop offset="1" stop-color="#7a5532"/>
         </linearGradient>
+        <linearGradient id="gSteel" x1="0" x2="1">
+          <stop offset="0" stop-color="#5d6268"/><stop offset=".3" stop-color="#f3f5f7"/><stop offset=".55" stop-color="#b9bec4"/><stop offset="1" stop-color="#474b50"/>
+        </linearGradient>
         <linearGradient id="gLabel" x1="0" x2="1">
           <stop offset="0" stop-color="#3b0a0f"/><stop offset=".35" stop-color="#8e1520"/><stop offset=".5" stop-color="#b5121b"/><stop offset="1" stop-color="#2c0609"/>
         </linearGradient>
@@ -68,29 +75,47 @@
       <!-- neck label with the brand -->
       <path d="M118 640 C150 620 250 620 282 640 L300 760 C240 740 160 740 100 760 Z" fill="url(#gLabel)"/>
       <text x="200" y="712" text-anchor="middle" class="b-word">vivavino</text>
-      <!-- foil -->
-      <path class="foil" d="M146 212 L254 212 L258 410 C230 424 170 424 142 410 Z" fill="url(#gFoil)"/>
+      <!-- foil (stripped from the top of the neck, as before a sabrage) -->
+      <path class="foil" d="M148 236 L252 236 L258 410 C230 424 170 424 142 410 Z" fill="url(#gFoil)"/>
       <path d="M150 300 C180 310 220 310 252 300 M148 352 C180 362 222 362 255 352" stroke="rgba(80,50,10,.35)" stroke-width="2" fill="none"/>
-      <!-- the cork that flies -->
+      <!-- clean cut left on the neck after the strike -->
+      <ellipse class="cut" cx="200" cy="214" rx="48" ry="6" fill="none" stroke="rgba(255,250,235,.7)" stroke-width="2"/>
+      <!-- the sabre: slides up the neck with the scroll -->
+      <g transform="rotate(-8 256 214)">
+        <g class="saber" id="saber">
+          <path d="M262 600 L262 178 C262 160 270 150 282 144 L282 600 Z" fill="url(#gSteel)"/>
+          <path d="M268 590 L268 180" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+          <rect x="244" y="598" width="56" height="10" rx="5" fill="url(#gFoil)"/>
+          <rect x="264" y="608" width="16" height="140" rx="7" fill="#2a1810"/>
+          <path d="M264 630 L280 620 M264 660 L280 650 M264 690 L280 680 M264 720 L280 710" stroke="#c99a4c" stroke-width="2"/>
+          <circle cx="272" cy="756" r="10" fill="url(#gFoil)"/>
+        </g>
+      </g>
+      <!-- the head that flies off: lip of the neck + cork -->
       <g class="cork" id="cork">
-        <path d="M156 214 L156 168 C156 120 174 96 200 96 C226 96 244 120 244 168 L244 214 Z" fill="url(#gCork)"/>
-        <ellipse cx="200" cy="112" rx="38" ry="10" fill="rgba(255,240,210,.35)"/>
-        <text x="200" y="178" text-anchor="middle" class="c-word">vivavino</text>
+        <path d="M152 150 L248 150 L248 216 L152 216 Z" fill="url(#gGlass)"/>
+        <rect x="140" y="146" width="120" height="24" rx="10" fill="url(#gGlass)"/>
+        <path d="M150 152 L250 152" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M174 174 L174 212" stroke="rgba(255,255,255,.22)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M166 148 L166 118 C166 98 180 88 200 88 C220 88 234 98 234 118 L234 148 Z" fill="url(#gCork)"/>
+        <text x="200" y="128" text-anchor="middle" class="c-word">vv</text>
       </g>
-      <!-- the wire cage (muselet), unwinds as you scroll -->
+      <!-- the wire cage (muselet), comes off first -->
       <g class="cage" id="cage">
-        <ellipse cx="200" cy="104" rx="40" ry="11" fill="url(#gFoil)"/>
-        <text x="200" y="108" text-anchor="middle" class="m-word">VV</text>
-        <path d="M164 108 L150 214 M236 108 L250 214 M186 114 L180 214 M214 114 L220 214" stroke="#d9c39a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <path d="M146 214 C170 226 230 226 254 214" stroke="#d9c39a" stroke-width="4" fill="none"/>
-        <path class="twist" d="M150 216 C132 222 126 238 136 246 C146 254 158 246 150 236" stroke="#e9d4a8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="200" cy="88" rx="37" ry="10" fill="url(#gFoil)"/>
+        <text x="200" y="92" text-anchor="middle" class="m-word">VV</text>
+        <path d="M170 94 L150 168 M230 94 L250 168 M188 98 L184 168 M212 98 L216 168" stroke="#d9c39a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M142 170 C170 180 230 180 258 170" stroke="#d9c39a" stroke-width="4" fill="none"/>
+        <path class="twist" d="M146 172 C128 178 122 194 132 202 C142 210 154 202 146 192" stroke="#e9d4a8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       </g>
+      <!-- glint at the moment of the strike -->
+      <path class="spark" d="M255 112 L261 154 L300 160 L261 166 L255 208 L249 166 L210 160 L249 154 Z" fill="#fff8e6"/>
     </svg>
     <div class="after">
       <p class="sub">Итальянские вина и&nbsp;бар в&nbsp;центре Кишинёва</p>
       <p class="ctas"><a class="btn gold" href="#catalog">Выбрать вино</a><a class="btn ghost" href="#bar">Наш бар</a></p>
     </div>
-    <p class="hint" id="hint"><span>Ведите вниз — откроем</span><i aria-hidden="true"></i></p>
+    <p class="hint" id="hint"><span>Ведите вниз — откроем саблей</span><i aria-hidden="true"></i></p>
   </div>
 </section>
 
@@ -107,6 +132,17 @@
     <p class="lead">Сердце нашей винотеки — просекко La&nbsp;Tordera и&nbsp;Falceri. От&nbsp;маленькой бутылочки на&nbsp;одного до&nbsp;салманазара на&nbsp;9&nbsp;литров.</p>
   </div>
   <div class="rail" id="rail"></div>
+</section>
+
+<!-- 2б. ФОРМАТЫ -->
+<section class="sizes" id="sizes">
+  <div class="wrap">
+    <p class="eyebrow">Форматы</p>
+    <h2>От пикколо<br><em>до&nbsp;салманазара</em></h2>
+    <p class="lead">Нажмите на бутылку. Самая большая у&nbsp;нас — 9&nbsp;литров, это 12 обычных бутылок.</p>
+    <div class="lineup" id="lineup" role="tablist" aria-label="Размеры бутылок"></div>
+    <div class="size-info" id="sizeInfo" aria-live="polite"></div>
+  </div>
 </section>
 
 <!-- 3. БАР -->
@@ -136,6 +172,16 @@
     <h2>Соберите своих —<br><em>мы&nbsp;откроем</em></h2>
     <p class="lead">Дегустация, день рождения или вечер для коллег. Расскажите, сколько вас и&nbsp;когда, — подберём вина и&nbsp;накроем.</p>
     <p class="ctas"><a class="btn gold" href="https://t.me/+37369303069" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069">Позвонить</a></p>
+  </div>
+</section>
+
+<!-- 4б. ПОДБОР -->
+<section class="pick" id="pick">
+  <div class="wrap">
+    <p class="eyebrow">Не знаете, что выбрать?</p>
+    <h2>Подберём<br><em>за&nbsp;10&nbsp;секунд</em></h2>
+    <div class="occ" id="occ" role="tablist" aria-label="Повод"></div>
+    <div class="picks" id="picks" aria-live="polite"></div>
   </div>
 </section>
 

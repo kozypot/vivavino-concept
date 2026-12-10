@@ -1,4 +1,5 @@
-/* VivaVino draft. Scroll opens the bottle: the wire cage unwinds, the cork pops, foam sprays,
+/* VivaVino draft. Scroll opens the bottle by sabrage: the wire cage comes off, a sabre slides up
+   the neck and strikes the lip, the head flies off with the cork, foam sprays,
    and bubbles keep rising through the whole page (a finger or the mouse stirs them). */
 (() => {
   const d = document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
@@ -16,7 +17,7 @@
 
   /* ---------- header ---------- */
   const top = $('#top'), pop = $('#pop'), scene = $('.scene');
-  const cage = $('#cage'), cork = $('#cork'), hint = $('#hint');
+  const cage = $('#cage'), cork = $('#cork'), saber = $('#saber'), hint = $('#hint');
 
   /* ---------- bubbles + foam on one canvas ---------- */
   const cv = $('#fizz'), g = cv.getContext('2d');
@@ -89,10 +90,14 @@
     top.classList.toggle('solid', r.bottom < innerHeight * .4);
     hint.classList.toggle('gone', p > .04);
     if (!popped) {
-      const q = Math.min(1, p / POP), e = q * q;
-      cage.style.transform = `translateY(${-e * 120}px) rotate(${e * 40 - Math.sin(q * 18) * 3}deg)`;
-      cage.style.opacity = String(1 - Math.max(0, (q - .55) / .45));
-      cork.style.transform = `translateY(${-q * q * 26}px) rotate(${Math.sin(q * 34) * q * 3}deg)`;
+      const q = Math.min(1, p / POP);
+      // 1) the cage comes off, 2) the sabre slides up the neck to the lip
+      const c = Math.min(1, q / .35), e = c * c;
+      cage.style.transform = `translateY(${-e * 120}px) rotate(${e * 40 - Math.sin(c * 18) * 3}deg)`;
+      cage.style.opacity = String(1 - Math.max(0, (c - .55) / .45));
+      const s = Math.min(1, Math.max(0, (q - .2) / .8));
+      saber.style.transform = `translateY(${(1 - s) * 640}px)`;
+      cork.style.transform = `rotate(${Math.sin(q * 34) * Math.max(0, q - .7) * 4}deg)`;
     }
     if (!reduce) {
       if (!popped && p >= POP) doPop();
@@ -101,7 +106,7 @@
     // where the neck is now (bubbles come out of it)
     const nb = $('.bottle').getBoundingClientRect(), k = nb.height / 900;
     neck = { x: nb.left + nb.width / 2, y: nb.top + 214 * k, w: 104 * k };
-    if (r.bottom < 0) neck.y = -100;
+    if (r.bottom < innerHeight * 1.02) neck.y = -100;   // stream only while the bottle is pinned on screen
   }
   function doPop() {
     popped = true;
@@ -187,6 +192,43 @@
   addEventListener('popstate', () => $$('.sheet.on').forEach(s => { s.classList.remove('on'); s.setAttribute('aria-hidden', 'true'); d.body.classList.remove('locked'); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
   let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+  /* ---------- bottle sizes: real formats they sell ---------- */
+  const SIZES = [
+    { n: 'Пикколо', v: '0,2 л', h: 31, id: 'saomi-doc-02l', g: '1–2 бокала' },
+    { n: 'Бутылка', v: '0,75 л', h: 42, id: 'saomi-doc-075l', g: '6 бокалов' },
+    { n: 'Магнум', v: '1,5 л', h: 51, id: 'saomi-doc-15l-carton', g: '12 бокалов' },
+    { n: 'Иеровоам', v: '3 л', h: 69, id: 'saomi-doc-3l-lemn', g: '24 бокала' },
+    { n: 'Мафусаил', v: '6 л', h: 86, id: 'brunei-docg-6l', g: '48 бокалов' },
+    { n: 'Салманазар', v: '9 л', h: 100, id: 'brunei-docg-9l', g: '72 бокала' }];
+  const BOT = '<path d="M25 0h10v10c0 28 3 38 12 58 8 18 11 27 11 46v79c0 4-3 7-7 7H9c-4 0-7-3-7-7v-79c0-19 3-28 11-46 9-20 12-30 12-58z" fill="#16231c"/><path d="M24 0h12v44c-4 2-8 2-12 0z" fill="#d8b36a"/><path d="M8 120c14-4 30-4 44 0v30c-14-4-30-4-44 0z" fill="#8e1520"/><path d="M18 70c-5 12-7 22-7 40" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const lineup = $('#lineup');
+  lineup.innerHTML = SIZES.map((s, i) => `<button class="sz${i === 5 ? ' on' : ''}" data-size="${i}" role="tab" aria-label="${s.n} ${s.v}" style="--h:calc(${s.h}% - 26px);--dl:${i * 90}ms"><svg viewBox="0 0 60 190" aria-hidden="true">${BOT}</svg><span>${s.v}</span></button>`).join('');
+  function showSize(i) {
+    const s = SIZES[i], w = byId[s.id], box = $('#sizeInfo');
+    $$('.sz').forEach((b, j) => b.classList.toggle('on', j === i));
+    box.innerHTML = `<h3>${s.n} <em>${s.v}</em></h3><p>≈ ${s.g} · ${w.n.replace('La Tordera ', '')}</p><p class="pr">${lei(w.p)}</p><button class="btn ghost" data-open="${w.id}">Смотреть</button>`;
+    box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  }
+  lineup.addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) showSize(+b.dataset.size); });
+  showSize(5);
+  new IntersectionObserver((en, o) => en.forEach(x => { if (x.isIntersecting) { lineup.classList.add('in'); o.disconnect(); } }), { threshold: .35 }).observe(lineup);
+
+  /* ---------- pick by occasion (a starting suggestion for the owner to adjust) ---------- */
+  const OCC = [
+    ['Свидание', ['torse-doc-075l', 'cartizze-superiore-075', 'falceri-prosecco-rose-extra-dry'], 'Розовое и нежное, с ягодами и розой.'],
+    ['Подарок', ['alne-doc-15l-lemn', 'cortebra-amarone-riserva-075l', 'paolo-vettoretti-ebrut'], 'Магнум в деревянной коробке, амароне ризерва или фирменный кюве семьи.'],
+    ['Большая компания', ['saomi-doc-3l-lemn', 'brunei-docg-6l', 'casalforte-soave-3l'], 'Большие форматы: одна бутылка — на весь стол.'],
+    ['К пасте и мясу', ['montegradella-valpolicella-classico-superiore', 'il-preciso-075l', 'cortebra-amarone-della-valpolicella-075l'], 'Красные из Венето: от бархатного до мощного.'],
+    ['К десерту', ['falceri-moscato-spumante-dolce', 'serrai-075l', 'cartizze-superiore-075'], 'Сладкое москато и мягкие игристые с фруктами.'],
+    ['Просто пятница', ['saomi-doc-075l', 'falceri-prosecco-brut', 'riondo-garda-frizzante'], 'Лёгкое, свежее и недорогое.']];
+  $('#occ').innerHTML = OCC.map((o, i) => `<button data-occ="${i}" class="${i ? '' : 'on'}" role="tab">${o[0]}</button>`).join('');
+  function showOcc(i) {
+    $$('#occ button').forEach((b, j) => b.classList.toggle('on', j === i));
+    $('#picks').innerHTML = OCC[i][1].map(id => byId[id]).filter(Boolean).map((w, k) => `<button class="pk" data-open="${w.id}" style="animation-delay:${k * 70}ms"><div class="pic"><img src="${img(w)}" alt="" loading="lazy"></div><h3>${w.n.replace('La Tordera ', '')}</h3><b>${lei(w.p)}</b></button>`).join('') + `<p class="pk-why">${OCC[i][2]}</p>`;
+  }
+  $('#occ').addEventListener('click', e => { const b = e.target.closest('[data-occ]'); if (b) showOcc(+b.dataset.occ); });
+  showOcc(0);
 
   /* ---------- go ---------- */
   size(); scroll(); requestAnimationFrame(frame);
