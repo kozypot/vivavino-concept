@@ -1,6 +1,6 @@
 /* VivaVino draft. Scroll opens the bottle by sabrage: the wire cage comes off, a sabre slides up
-   the neck and strikes the lip, the head flies off with the cork, foam sprays,
-   and bubbles keep rising through the whole page (a finger or the mouse stirs them). */
+   the neck and strikes the lip, the head flies off with the cork, foam sprays.
+   Bubbles live only in this opening scene (a finger or the mouse stirs them) and fade out below it. */
 (() => {
   const d = document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,17 +21,17 @@
 
   /* ---------- bubbles + foam on one canvas ---------- */
   const cv = $('#fizz'), g = cv.getContext('2d');
-  let CW = 0, CH = 0, DPR = 1, bubbles = [], foam = [], neck = null, popped = false;
+  let CW = 0, CH = 0, DPR = 1, bubbles = [], foam = [], neck = null, popped = false, fizzA = 1, NB = 0;
   const ptr = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0 };
   function size() {
     DPR = Math.min(devicePixelRatio || 1, 2); CW = innerWidth; CH = innerHeight;
     cv.width = CW * DPR; cv.height = CH * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = Math.round(Math.min(70, CW * CH / 16000));
+    const n = NB = Math.round(Math.min(70, CW * CH / 16000));
     bubbles = Array.from({ length: n }, () => bub(Math.random() * CW, Math.random() * CH));
   }
   function bub(x, y, fromNeck) {
     const r = fromNeck ? 1.2 + Math.random() * 3 : 1 + Math.random() * 4.2;
-    return { x, y, r, vy: -(0.25 + r * 0.16 + Math.random() * .3), vx: 0, ph: Math.random() * 6.28, w: .4 + Math.random() * .9, a: .25 + Math.random() * .45 };
+    return { nk: !!fromNeck, x, y, r, vy: -(0.25 + r * 0.16 + Math.random() * .3), vx: 0, ph: Math.random() * 6.28, w: .4 + Math.random() * .9, a: .25 + Math.random() * .45 };
   }
   function drawBubble(b) {
     g.globalAlpha = b.a;
@@ -41,6 +41,7 @@
   }
   function frame(t) {
     g.clearRect(0, 0, CW, CH);
+    if (fizzA === 0) { foam.length = 0; if (bubbles.some(b => b.nk)) { bubbles = bubbles.filter(b => !b.nk); while (bubbles.length < NB) bubbles.push(bub(Math.random() * CW, Math.random() * CH)); } requestAnimationFrame(frame); return; }   // nothing to draw below the opening scene
     // stream of tiny bubbles out of the open neck while the scene is on screen
     if (popped && neck && neck.y > -50 && Math.random() < .9) for (let i = 0; i < 2; i++) bubbles.push(bub(neck.x + (Math.random() - .5) * neck.w * .6, neck.y, true));
     const sp = reduce ? 0 : 1;
@@ -107,6 +108,9 @@
     const nb = $('.bottle').getBoundingClientRect(), k = nb.height / 900;
     neck = { x: nb.left + nb.width / 2, y: nb.top + 214 * k, w: 104 * k };
     if (r.bottom < innerHeight * 1.02) neck.y = -100;   // stream only while the bottle is pinned on screen
+    // bubbles belong to the opening scene only: fade them out as it scrolls away
+    fizzA = Math.min(1, Math.max(0, (r.bottom - innerHeight * .35) / (innerHeight * .5)));
+    cv.style.opacity = fizzA.toFixed(3);
   }
   function doPop() {
     popped = true;
