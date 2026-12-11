@@ -100,3 +100,15 @@
 #cItems li{padding-right:6px}
 .nav a{min-width:44px;justify-content:center;padding:0 6px}
 @media (orientation:landscape) and (max-height:500px){.chipbar{position:static}}
+
+/* планшет вертикально (700–899): меню разделов в шапке вместо нижней панели */
+@media (min-width:700px){
+  .nav{display:flex}
+  .dock{display:none}
+  .foot{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+@media (min-width:700px) and (orientation:portrait){
+  .where{font-size:clamp(18px,2.4vw,22px)}
+  .hint{font-size:13px}
+}
