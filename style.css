@@ -471,3 +471,7 @@ section h2{font-size:clamp(46px,12.5vw,84px);line-height:1}
 @media (max-width:379px){section h2{font-size:42px}}
 /* the heading must clear the fixed header */
 .pick{padding-top:104px}
+
+/* the page is dark, the sort list sits on cream: keep its popup light and readable */
+.sort select{color-scheme:light}
+.sort option{background:#fff;color:#1D0E10}
