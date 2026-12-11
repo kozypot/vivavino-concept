@@ -42,11 +42,12 @@
 
   /* ---------- the real sabrage, scrubbed by the scroll ---------- */
   const top = $('#top'), pop = $('#pop'), scene = $('.scene'), hint = $('#hint'), dock = $('#dock');
-  // frames drawn on a canvas, because seeking a <video> by scroll stutters on phones
-  const rc = $('#reelCv'), ctx = rc.getContext('2d'), N = 58, STRIKE = 15, frames = [];
+  // every 2nd frame of the sabrage clip; STRIKE is the frame where the cork leaves
+  // drawn on a canvas, because seeking a <video> by scroll stutters on phones
+  const rc = $('#reelCv'), ctx = rc.getContext('2d'), N = 60, STRIKE = 27, frames = [];
   let want = reduce ? N - 1 : 0;
   const paint = () => { for (let i = want; i >= 0; i--) if (frames[i] && frames[i].complete && frames[i].naturalWidth) { ctx.drawImage(frames[i], 0, 0, rc.width, rc.height); return; } };
-  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { if (i <= want) paint(); }; im.src = `img/reel/${String(i + 1).padStart(3, '0')}.webp`; }
+  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { if (i <= want) paint(); }; im.src = `img/sabre/${String(i + 1).padStart(3, '0')}.webp`; }
 
   const catalogEl = $('#catalog');
   function scroll() {
