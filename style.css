@@ -378,3 +378,19 @@ h1,h2,h3,.c-links b,.facts b,.c-total b,.i-buy b,.size-info .pr,.gate-q{font-var
   .gate-lang{margin-top:12px;height:40px}
 }
 @media (max-height:500px){h2{font-size:38px}}
+
+/* ---------- cart: empty state ---------- */
+.c-items li.c-empty{display:block}
+.c-total[hidden]{display:none}
+
+/* ---------- wine card: price, button and close never leave the screen ---------- */
+.sheet .x{position:sticky;display:block;top:-16px;right:auto;margin:-16px -8px -28px auto;background:rgba(26,15,17,.82);color:var(--cream)}
+.sheet .item-in .x{top:-6px;margin:-6px -8px -38px auto}
+.item-in .i-buy{position:sticky;z-index:2;bottom:calc(-26px - env(safe-area-inset-bottom));margin:18px calc(var(--pad) * -1) calc(-26px - env(safe-area-inset-bottom));padding:14px var(--pad) calc(16px + env(safe-area-inset-bottom));background:#1A0F11;border-top:1px solid var(--line)}
+@media (min-width:760px){.sheet-in{padding-left:40px;padding-right:40px}.item-in .i-buy{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}}
+@media (max-height:700px){.i-pic{height:26svh}}
+
+/* ---------- shared photos are marked ---------- */
+.card .illus{position:absolute;left:8px;bottom:14px;z-index:1;font:600 11px/1 var(--sans);background:rgba(29,14,16,.78);color:var(--cream);padding:5px 7px;border-radius:7px}
+.i-illus{margin-top:8px;font-size:13px;color:var(--dim);text-align:center}
+.i-illus[hidden]{display:none}

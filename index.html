@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=sabre1">
+<link rel="stylesheet" href="style.css?v=fix1">
 <link rel="preload" as="image" href="img/sabre/001.webp">
 </head>
 <body class="reel-page">
@@ -169,9 +169,9 @@
 <!-- корзина -->
 <div class="sheet" id="cart" aria-hidden="true">
   <div class="sheet-bg" data-close></div>
-  <div class="sheet-in" role="dialog" aria-label="Корзина" data-ro-aria-label="Coș">
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="cartH">
     <button class="x" data-close aria-label="Закрыть" data-ro-aria-label="Închide">×</button>
-    <h3 data-ro="Coșul tău">Корзина</h3>
+    <h3 id="cartH" data-ro="Coșul tău">Корзина</h3>
     <ul class="c-items" id="cItems"></ul>
     <div class="c-total"><span data-ro="Total">Итого</span><b id="cTotal">0 лей</b></div>
     <div class="c-send" id="cSend">
@@ -185,9 +185,10 @@
 <!-- карточка вина -->
 <div class="sheet" id="item" aria-hidden="true">
   <div class="sheet-bg" data-close></div>
-  <div class="sheet-in item-in" role="dialog" aria-labelledby="iName">
+  <div class="sheet-in item-in" role="dialog" aria-modal="true" aria-labelledby="iName">
     <button class="x" data-close aria-label="Закрыть" data-ro-aria-label="Închide">×</button>
     <div class="i-pic"><img id="iImg" alt=""></div>
+    <p class="i-illus" id="iIllus" data-ro="Fotografia este orientativă" hidden>Фото для примера</p>
     <div class="i-txt">
       <p class="i-brand" id="iBrand"></p>
       <h3 id="iName"></h3>
@@ -210,7 +211,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=sabre1"></script>
-<script src="main.js?v=sabre1"></script>
+<script src="data.js?v=fix1"></script>
+<script src="main.js?v=fix1"></script>
 </body>
 </html>

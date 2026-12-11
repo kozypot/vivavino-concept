@@ -29,7 +29,12 @@
 
   const W = (window.VV || []).map(w => ro ? { ...w, ...(window.VV_RO || {})[w.id] } : w), byId = Object.fromEntries(W.map(w => [w.id, w]));
   const lei = n => n.toLocaleString(ro ? 'ro-RO' : 'ru-RU') + t(' лей', ' lei');
-  const img = w => 'img/p/' + w.id + '.webp';
+  // these have only the producer's logo on the shop's site: show an honest "no photo yet" card instead
+  const NOPHOTO = new Set(['cutie-cadou-pentru-2-sticle-si-lumanare', 'cutie-cadou-din-carton-pentru-sticla-075l-doc', 'cutie-cadou-din-carton-pentru-1-sticla-docg', 'frapiera-metalica-la-tordera-1-sticla', 'frapiera-alba-din-acril-la-tordera-1-sticla', 'frapiera-din-acril-la-tordera-4-sticle', 'dop-ermetic-pentru-vin-spumant-la-tordera', 'lada-din-lemn-la-tordera-6-sticle']);
+  // one photo is shared by different glass sets and decanters
+  const ILLUS = new Set(['set-prahare-arte-bordeaux', 'pahare-de-vin-rona-arte-burgundy', 'rona-arte-universal-wine-glasses-440ml', 'pahare-pentru-vin-rosu-zwiesel-glas-set-de-2', 'pahare-de-vin-zwiesel-glas-set-de-4', 'pahare-premium-de-vin-zwiesel-glas-set-de-6', 'pahare-pentru-vin-alb-zwiesel-glas-set-de-6', 'decantor-de-vin-din-cristal-rona', 'decantor-vacu-vin-cu-dop-ermetic', 'decantor-din-cristal-tritan-zwiesel-glas']);
+  const blank = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" rx="18" fill="#F4ECE3"/><g fill="none" stroke="#8a1a22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M80 162h36l14-22h40l14 22h36v96H80zM150 180a29 29 0 1 0 .1 0z"/></g><text x="150" y="302" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#5A0A12">${t('пока без фото', 'încă fără foto')}</text></svg>`);
+  const img = w => NOPHOTO.has(w.id) ? blank : 'img/p/' + w.id + '.webp';
 
   /* ---------- 18+ ---------- */
   const gate = $('#gate');
@@ -81,11 +86,12 @@
   $('#chips').innerHTML = CH_.map(([k, l]) => `<button class="chip${k === cur ? ' on' : ''}" data-chip="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
   $('#sort').addEventListener('change', () => renderGrid());
   function renderGrid() {
+    $$('[data-more]').forEach(x => x.remove());
     const dir = $('#sort').value, list = W.filter(w => fit(w, cur));
     if (dir) list.sort((a, b) => dir === 'up' ? a.p - b.p : b.p - a.p);
     const lim = showAll ? list.length : 12;
     $('#grid').innerHTML = list.slice(0, lim).map((w, i) =>
-      `<article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}</span>` : ''}</button>
+      `<article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
        <h3>${w.n}</h3><p class="v">${w.v || w.b || '&nbsp;'}</p><div class="row"><b>${lei(w.p)}</b><button class="add" data-add="${w.id}" aria-label="${t('В корзину', 'Adaugă în coș')}: ${w.n}">+</button></div></article>`).join('')
       + (list.length > lim ? `<button class="btn ghost more" data-more>${t('Показать все', 'Arată toate')} (${list.length})</button>` : '');
     const m = $('[data-more]'); if (m) $('#grid').after(m);
@@ -110,6 +116,7 @@
     $('#iBrand').textContent = w.b || ''; $('#iBrand').hidden = !w.b; $('#iName').textContent = w.n; $('#iVol').textContent = w.v;
     $('#iDesc').textContent = w.d; $('#iNotes').innerHTML = w.k ? `<b>${t('Во вкусе', 'Note')}:</b> ${w.k}` : '';
     $('#iPrice').textContent = lei(w.p);
+    $('#iIllus').hidden = !ILLUS.has(id);
     sheet($('#item'), true);
   }
   $('#iAdd').onclick = () => { if (openId) addToCart(openId); closeSheets(); };
@@ -129,13 +136,15 @@
     const nb = $('#cartN'); nb.textContent = n; nb.classList.toggle('on', n > 0);
     $('#cItems').innerHTML = ids.length ? ids.map(id => { const w = byId[id]; return `<li><img src="${img(w)}" alt=""><div><p class="nm">${w.n}</p><p class="pr">${w.v ? w.v + ' · ' : ''}${lei(w.p)}</p></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="${t('Меньше', 'Mai puțin')}">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="${t('Больше', 'Mai mult')}">+</button></div></li>`; }).join('') : `<li class="c-empty">${t('Пока пусто. Начните с игристого 🥂', 'Coșul e gol. Începe cu un spumant 🥂')}</li>`;
     $('#cTotal').textContent = lei(sum);
+    $('.c-total').hidden = !ids.length;
+    $('#cartBtn').setAttribute('aria-label', t('Корзина', 'Coș') + (n ? `: ${n}` : ''));
     $('#cSend').hidden = !ids.length;
     order = ids.length ? t('Здравствуйте! Хочу заказать:\n', 'Bună ziua! Aș dori să comand:\n') + ids.map(id => { const w = byId[id]; return `• ${w.n}${w.v ? ', ' + w.v : ''} — ${cart[id]} ${t('шт.', 'buc.')} × ${lei(w.p)}`; }).join('\n') + `\n${t('Итого', 'Total')}: ${lei(sum)}` : '';
     $('#checkout').href = 'https://t.me/+37369303069' + (order ? '?text=' + encodeURIComponent(order) : '');
     $('#cNote').hidden = true;
     const dn = $('#dockN'); dn.textContent = n; dn.classList.toggle('on', n > 0);
   }
-  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) delete cart[id]; save(); paintCart(); });
+  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) delete cart[id]; save(); paintCart(); const back = $(`#cItems [data-q="${id}"][data-d="${q.dataset.d}"]`) || $('#cart .x'); back.focus({ preventScroll: true }); });
   $('#cartBtn').onclick = $('#dockCart').onclick = () => { $('#cNote').hidden = true; sheet($('#cart'), true); };
   // the link opens Telegram with the message filled in; the clipboard copy is the safety net
   $('#checkout').addEventListener('click', () => {
