@@ -36,6 +36,7 @@
   const lei = n => n.toLocaleString(ro ? 'ro-RO' : 'ru-RU') + t(' лей', ' lei');
   // TEST MODE: orders go to the developer's Telegram. For launch set this to 'https://t.me/+37369303069' (the shop).
   const ORDER_TO = 'https://t.me/dissonaatee';
+  const BOT = 'vivavino_bot'; // the order bot's @name without @; empty = old direct link
   // these have only the producer's logo on the shop's site: show an honest "no photo yet" card instead
   const NOPHOTO = new Set(['cutie-cadou-pentru-2-sticle-si-lumanare', 'cutie-cadou-din-carton-pentru-sticla-075l-doc', 'cutie-cadou-din-carton-pentru-1-sticla-docg', 'frapiera-metalica-la-tordera-1-sticla', 'frapiera-alba-din-acril-la-tordera-1-sticla', 'frapiera-din-acril-la-tordera-4-sticle', 'dop-ermetic-pentru-vin-spumant-la-tordera', 'lada-din-lemn-la-tordera-6-sticle']);
   // one photo is shared by different glass sets and decanters
@@ -186,7 +187,10 @@
     $('#cartBtn').setAttribute('aria-label', t('Корзина', 'Coș') + (n ? `: ${n}` : ''));
     $('#cSend').hidden = !ids.length;
     order = ids.length ? t('Здравствуйте! Хочу заказать:\n', 'Bună ziua! Aș dori să comand:\n') + ids.map(id => { const w = byId[id]; return `• ${w.n}${w.v ? ', ' + w.v : ''} — ${cart[id]} ${t('шт.', 'buc.')} × ${lei(w.p)}`; }).join('\n') + `\n${t('Итого', 'Total')}: ${lei(sum)}` : '';
-    $('#checkout').href = ORDER_TO + (order ? '?text=' + encodeURIComponent(order) : '');
+    // with the bot, the order travels as a short code: version, then (position in data.js, quantity) pairs
+    const pairs = ids.length <= 20 ? ids.flatMap(id => [W.findIndex(x => x.id === id), Math.min(99, cart[id])]) : [];
+    const code = pairs.length && !pairs.includes(-1) ? btoa(String.fromCharCode(1, ...pairs)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
+    $('#checkout').href = BOT && code ? 'https://t.me/' + BOT + '?start=' + code : ORDER_TO + (order ? '?text=' + encodeURIComponent(order) : '');
     $('#cNote').hidden = true;
     const dn = $('#dockN'); dn.textContent = n; dn.classList.toggle('on', n > 0);
     markCards();
