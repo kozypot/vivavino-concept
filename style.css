@@ -489,3 +489,8 @@ section h2{font-size:clamp(46px,12.5vw,84px);line-height:1}
 .dock svg,.top .cart-btn svg{transition:stroke .5s}
 .top .brand img{transition:filter .5s}
 @media (prefers-reduced-motion:reduce){.top.solid,.dock,.dock.on,.dock a,.dock button,.dock svg,.top .nav,.top .nav a,.top .lang,.top .cart-btn,.top .cart-btn svg,.top .brand img{transition:none}}
+
+/* waiting to rise into view */
+.rv{opacity:0}
+/* the street name keeps its capital letter */
+.contacts .v-info h2{text-transform:none}

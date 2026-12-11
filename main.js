@@ -56,8 +56,10 @@
   // drawn on a canvas, because seeking a <video> by scroll stutters on phones
   const rc = $('#reelCv'), ctx = rc.getContext('2d'), N = 60, STRIKE = 27, frames = [];
   let want = reduce ? N - 1 : 0;
-  const paint = () => { for (let i = want; i >= 0; i--) if (frames[i] && frames[i].complete && frames[i].naturalWidth) { ctx.drawImage(frames[i], 0, 0, rc.width, rc.height); return; } };
-  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { if (i <= want) paint(); }; }
+  let drawn = -1;
+  const paint = () => { for (let i = want; i >= 0; i--) if (frames[i] && frames[i].ready) { if (i !== drawn) { ctx.drawImage(frames[i], 0, 0, rc.width, rc.height); drawn = i; } return; } };
+  // unpack each frame ahead of time, so scrolling never waits for it
+  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { const done = () => { im.ready = true; if (i <= want) paint(); }; im.decode ? im.decode().then(done, done) : done(); }; }
   const load = i => { frames[i].src = `img/sabre/${String(i + 1).padStart(3, '0')}.webp`; };
   // every second frame first: a slow connection gets the whole motion early, then the in-betweens
   for (let i = 0; i < N; i += 2) load(i);
@@ -100,13 +102,13 @@
   $('#chips').innerHTML = CH_.map(([k, l]) => `<button class="chip${k === cur ? ' on' : ''}" data-chip="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
   try { cart = JSON.parse(localStorage.getItem('vvCart') || '{}'); } catch {}
   $('#sort').addEventListener('change', () => renderGrid());
-  function renderGrid() {
+  function renderGrid(keep = 0) {
     $$('[data-more]').forEach(x => x.remove());
     const dir = $('#sort').value, list = W.filter(w => fit(w, cur));
     if (dir) list.sort((a, b) => dir === 'up' ? a.p - b.p : b.p - a.p);
     const lim = Math.min(shown, list.length);
     $('#grid').innerHTML = list.slice(0, lim).map((w, i) =>
-      `<article class="card" data-card="${w.id}" style="animation-delay:${Math.min(i % 12, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}${/дерев|lemn/i.test(w.v) ? t(' · дерево', ' · lemn') : /картон|carton/i.test(w.v) ? t(' · картон', ' · carton') : ''}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
+      `<article class="card" data-card="${w.id}" style="${i < keep ? 'animation:none' : `animation-delay:${Math.min(i % 12, 8) * 40}ms`}"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}${/дерев|lemn/i.test(w.v) ? t(' · дерево', ' · lemn') : /картон|carton/i.test(w.v) ? t(' · картон', ' · carton') : ''}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
        <h3>${w.n}</h3><p class="v">${w.v || w.b || '&nbsp;'}</p><div class="row"><b>${lei(w.p)}</b><button class="add" data-add="${w.id}" aria-label="${t('В корзину', 'Adaugă în coș')}: ${w.n}">+</button></div></article>`).join('')
       + (list.length > lim ? `<button class="btn ghost more" data-more>${t('Показать ещё', 'Arată mai multe')} (${list.length - lim})</button>` : '');
     const m = $('[data-more]'); if (m) $('#grid').after(m);
@@ -121,7 +123,7 @@
   d.addEventListener('click', e => {
     const c = e.target.closest('[data-chip]');
     if (c) { cur = c.dataset.chip; shown = 12; $$('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); const row = $('#chips'); row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); renderGrid(); toListTop(); return; }
-    if (e.target.closest('[data-more]')) { const first = shown; shown += 12; renderGrid(); const nx = $$('#grid .card .pic')[first]; if (nx) nx.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-more]')) { const first = shown; shown += 12; renderGrid(first); const nx = $$('#grid .card .pic')[first]; if (nx) nx.focus({ preventScroll: true }); return; }
     const go = e.target.closest('[data-goto]');
     if (go) { goTo(go.dataset.goto); return; }
     const a = e.target.closest('[data-add]');
@@ -254,6 +256,15 @@
   if (ro) $$('img[src="img/logo.svg"]').forEach(i => { i.src = 'img/logo-glass.svg'; i.classList.add('mark'); const n = d.createElement('p'); n.className = 'mark-name'; n.textContent = 'VivaVino'; i.after(n); i.alt = ''; });
 
   $('#map').src = 'https://www.google.com/maps?q=' + encodeURIComponent('VivaVino, str. Alexei Șciusev 56, Chișinău') + '&z=16&output=embed&hl=' + (ro ? 'ro' : 'ru');
+
+  /* ---------- after the catalogue things rise gently into view ---------- */
+  if (!reduce && 'IntersectionObserver' in window && d.body.animate) {
+    const rise = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
+      const el = e.target; rise.unobserve(el); el.classList.remove('rv');
+      el.animate([{ opacity: 0, translate: '0 34px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: i * 110, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    }), { rootMargin: '0px 0px -8% 0px' });
+    $$('#sizes h2, #sizes .lead, #bar h2, #bar .lead, #bar .ph, .evening h2, .evening .lead, .evening .ctas, .v-photo, .v-info > *').forEach(el => { el.classList.add('rv'); rise.observe(el); });
+  }
 
   /* ---------- go ---------- */
   try {
