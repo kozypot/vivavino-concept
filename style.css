@@ -475,3 +475,17 @@ section h2{font-size:clamp(46px,12.5vw,84px);line-height:1}
 /* the page is dark, the sort list sits on cream: keep its popup light and readable */
 .sort select{color-scheme:light}
 .sort option{background:#fff;color:#1D0E10}
+
+/* the glass flows between dark and light instead of snapping (gradients can't be animated, colours can) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top.solid,.dock{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(34,20,23,.66)}
+  .top.solid.light,.dock.light{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(247,241,233,.72)}
+}
+.top.solid{transition:background-color .5s ease,border-color .5s,box-shadow .5s,color .5s}
+.dock{transition:transform .4s var(--ease),visibility 0s .4s,background-color .5s ease,border-color .5s,box-shadow .5s}
+.dock.on{transition:transform .4s var(--ease),background-color .5s ease,border-color .5s,box-shadow .5s}
+.dock a,.dock button,.top .nav,.top .nav a{transition:color .5s}
+.top .lang,.top .cart-btn{transition:color .5s,background-color .5s,border-color .5s}
+.dock svg,.top .cart-btn svg{transition:stroke .5s}
+.top .brand img{transition:filter .5s}
+@media (prefers-reduced-motion:reduce){.top.solid,.dock,.dock.on,.dock a,.dock button,.dock svg,.top .nav,.top .nav a,.top .lang,.top .cart-btn,.top .cart-btn svg,.top .brand img{transition:none}}
