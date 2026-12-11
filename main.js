@@ -227,7 +227,7 @@
   function showSize(i) {
     const s = SIZES[i], w = byId[s.id], box = $('#sizeInfo');
     $$('.sz').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
-    box.innerHTML = `<h3>${s.n} <em>${s.v}</em></h3><p>≈ ${s.g} · ${w.n.replace('La Tordera ', '')}</p><p class="pr">${lei(w.p)}</p><button class="btn ghost" data-open="${w.id}">${t('Смотреть', 'Vezi')}</button>`;
+    box.innerHTML = `<h3>${s.n} <em>${s.v}</em></h3><p>${w.n.replace('La Tordera ', '')}<br>≈ ${s.g}</p><p class="pr">${lei(w.p)}</p><button class="btn ghost" data-open="${w.id}">${t('Смотреть', 'Vezi')}</button>`;
     box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
   }
   lineup.addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) showSize(+b.dataset.size); });
