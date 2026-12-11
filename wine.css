@@ -1,0 +1,20 @@
+/* Тёмный, но бордовее: тот же вид, что на главной, чёрный заменён на тёмно-винный.
+   Подключается после style.css. */
+:root{--ink:#2A060B;--ink2:#38090F;--line:rgba(244,236,227,.16);--dim:rgba(244,236,227,.74)}
+section h2{text-transform:none}
+
+.gate{background:radial-gradient(120% 80% at 50% 0%,#6a101a 0%,#35070d 55%,#1c0306 100%)}
+.reel::after{background:linear-gradient(180deg,rgba(42,6,11,.94) 0,rgba(42,6,11,.76) 22%,rgba(42,6,11,0) 40%,rgba(42,6,11,0) 74%,rgba(42,6,11,.58) 87%,#2A060B 100%)}
+.reel::before{background:linear-gradient(180deg,rgba(42,6,11,0),rgba(42,6,11,.8) 42%,rgba(42,6,11,.92))}
+.after .btn.ghost,.early,.cart-btn,.lang{background:rgba(42,6,11,.55)}
+.makers{background:rgba(26,3,6,.55)}
+.rcard,.pk{background:linear-gradient(170deg,#57111a 0%,#3a090f 72%)}
+.bar{background:linear-gradient(180deg,transparent,rgba(122,14,26,.5) 45%,transparent)}
+.v-map{background:#38090F}
+.sheet-in{background:linear-gradient(180deg,rgba(84,18,27,.9),rgba(50,8,14,.94))}
+.item-in .i-buy{background:#38090F}
+.sheet .x{background:rgba(56,9,15,.86)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top.solid,.dock{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(76,13,21,.68)}
+  .top.solid.light,.dock.light{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(247,241,233,.72)}
+}
