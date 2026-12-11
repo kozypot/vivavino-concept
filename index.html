@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=map1">
+<link rel="stylesheet" href="style.css?v=heads1">
 <link rel="preload" as="image" href="img/sabre/001.webp">
 </head>
 <body class="reel-page">
@@ -56,7 +56,7 @@
       <p class="ctas"><a class="btn gold" href="#catalog" data-ro="Alege un vin">Выбрать вино</a><a class="btn ghost" href="#bar" data-ro="Barul nostru">Наш бар</a></p>
     </div>
     <a class="early" href="#catalog" data-ro="Alege un vin ↓">Выбрать вино ↓</a>
-    <p class="hint" id="hint"><span data-ro="Derulează — deschidem cu sabia">Листайте — откроем саблей</span><i aria-hidden="true"></i></p>
+    <p class="hint" id="hint"><span data-ro="Derulează, deschidem cu sabia">Листайте, откроем саблей</span><i aria-hidden="true"></i></p>
   </div>
 </section>
 
@@ -73,9 +73,8 @@
 <!-- 2. ИГРИСТОЕ -->
 <section class="sparkling" id="sparkling">
   <div class="wrap">
-    <p class="eyebrow">Prosecco · Valdobbiadene · Asolo</p>
-    <h2 data-ro="Spumante<br><em>din&nbsp;Veneto</em>">Игристое<br><em>из&nbsp;Венето</em></h2>
-    <p class="lead" data-ro="Inima vinotecii noastre este prosecco La&nbsp;Tordera și&nbsp;Falceri. De&nbsp;la sticluța pentru unul până la&nbsp;salmanazarul de&nbsp;9&nbsp;litri.">Сердце нашей винотеки — просекко La&nbsp;Tordera и&nbsp;Falceri. От&nbsp;маленькой бутылочки на&nbsp;одного до&nbsp;салманазара на&nbsp;9&nbsp;литров.</p>
+    <h2 data-ro="Spumante">Игристое</h2>
+    <p class="lead" data-ro="Prosecco La&nbsp;Tordera și&nbsp;Falceri. De&nbsp;la sticluța pentru unul până la&nbsp;salmanazarul de&nbsp;9&nbsp;litri.">Просекко La&nbsp;Tordera и&nbsp;Falceri. От&nbsp;маленькой бутылочки на&nbsp;одного до&nbsp;салманазара на&nbsp;9&nbsp;литров.</p>
   </div>
   <div class="rail" id="rail"></div>
   <div class="wrap rail-nav"><button type="button" data-rail="-1" aria-label="Назад" data-ro-aria-label="Înapoi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rail="1" aria-label="Дальше" data-ro-aria-label="Înainte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -84,8 +83,7 @@
 <!-- 4б. ПОДБОР -->
 <section class="pick" id="pick">
   <div class="wrap">
-    <p class="eyebrow" data-ro="Nu știi ce să alegi?">Не знаете, что выбрать?</p>
-    <h2 data-ro="Alegem<br><em>în&nbsp;10&nbsp;secunde</em>">Подберём<br><em>за&nbsp;10&nbsp;секунд</em></h2>
+    <h2 data-ro="Ce deschidem?">Что открыть?</h2>
     <div class="occ" id="occ" role="group" aria-label="Повод" data-ro-aria-label="Ocazia"></div>
     <div class="picks" id="picks" aria-live="polite"></div>
   </div>
@@ -94,7 +92,6 @@
 <!-- 5. КАТАЛОГ -->
 <section class="catalog" id="catalog">
   <div class="wrap">
-    <p class="eyebrow dark" data-ro="Vinotecă">Винотека</p>
     <h2 data-ro="Catalog">Каталог</h2>
     <a class="to-pick" href="#pick" data-ro="Nu știi ce să iei? Alegem în 10 secunde →">Не знаете, что взять? Подберём за 10 секунд →</a>
     <div class="chipbar"><div class="chips" id="chips" role="group" aria-label="Фильтр каталога" data-ro-aria-label="Filtru catalog"></div></div>
@@ -106,9 +103,8 @@
 <!-- 2б. ФОРМАТЫ -->
 <section class="sizes" id="sizes">
   <div class="wrap">
-    <p class="eyebrow" data-ro="Formate">Форматы</p>
-    <h2 data-ro="De la piccolo<br><em>la&nbsp;salmanazar</em>">От пикколо<br><em>до&nbsp;салманазара</em></h2>
-    <p class="lead" data-ro="Apasă pe o sticlă. Cea mai mare are 9&nbsp;litri, cât 12 sticle obișnuite.">Нажмите на бутылку. Самая большая у&nbsp;нас — 9&nbsp;литров, это 12 обычных бутылок.</p>
+    <h2 data-ro="Toate mărimile">Все размеры</h2>
+    <p class="lead" data-ro="Apasă pe o sticlă. Cea mai mare are 9&nbsp;litri, cât 12 sticle obișnuite.">Нажмите на бутылку. В&nbsp;самой большой 9&nbsp;литров, это 12 обычных бутылок.</p>
     <div class="lineup" id="lineup" role="group" aria-label="Размеры бутылок" data-ro-aria-label="Mărimile sticlelor"></div>
     <div class="size-info" id="sizeInfo" aria-live="polite"></div>
   </div>
@@ -118,13 +114,8 @@
 <section class="bar" id="bar">
   <div class="wrap bar-grid">
     <div class="bar-txt">
-      <p class="eyebrow" data-ro="Șciusev, 56">Щусева, 56</p>
-      <h2 data-ro="Barul nostru<br><em>pentru&nbsp;seri tihnite</em>">Наш бар<br><em>для&nbsp;медленных вечеров</em></h2>
-      <p class="lead" data-ro="Un loc primitor chiar în&nbsp;centrul orașului. Vino la&nbsp;un pahar într-o atmosferă bună și&nbsp;în&nbsp;companie bună, iar sticla care ți-a plăcut ia-o acasă.">Уютное место прямо в&nbsp;центре города. Приходите выпить бокал в&nbsp;правильной атмосфере и&nbsp;в&nbsp;правильной компании — а&nbsp;понравившуюся бутылку заберите домой.</p>
-      <ul class="facts">
-        <li><b data-ro="Italia">Италия</b><span data-ro="doar vinuri italiene">только итальянские вина</span></li>
-        <li><b data-ro="9&nbsp;l">9&nbsp;л</b><span data-ro="cea mai mare sticlă">самая большая бутылка</span></li>
-      </ul>
+      <h2 data-ro="Barul nostru">Наш бар</h2>
+      <p class="lead" data-ro="Bea un pahar la&nbsp;noi. Ți-a plăcut? Ia&nbsp;sticla acasă.">Выпейте бокал у&nbsp;нас. Понравилось? Берите бутылку домой.</p>
     </div>
     <div class="bar-photos">
       <figure class="ph a"><img src="img/bar1.webp" alt="Барная стойка VivaVino" data-ro-alt="Barul VivaVino" loading="lazy" width="1100" height="826"></figure>
@@ -137,8 +128,8 @@
 <!-- 4. ВЕЧЕР ДЛЯ СВОИХ -->
 <section class="evening">
   <div class="wrap">
-    <h2 data-ro="Ai o<br><em>ocazie?</em>">Есть<br><em>повод?</em></h2>
-    <p class="lead" data-ro="Degustare, zi de naștere sau o seară cu colegii. Spune-ne câți sunteți și&nbsp;când, iar noi alegem vinurile.">Дегустация, день рождения или вечер для коллег. Расскажите, сколько вас и&nbsp;когда, — подберём вина под ваш вечер.</p>
+    <h2 data-ro="Ai o ocazie?">Есть повод?</h2>
+    <p class="lead" data-ro="Degustare, zi de naștere sau o seară cu colegii. Spune-ne câți sunteți și&nbsp;când, iar noi alegem vinurile.">Дегустация, день рождения или вечер для коллег. Напишите, сколько вас и&nbsp;когда, а&nbsp;мы подберём вина.</p>
     <p class="ctas"><a class="btn gold" id="evening" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Scrie pe Telegram">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069" data-ro="Sună-ne">Позвонить</a></p>
   </div>
 </section>
@@ -212,7 +203,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=map1"></script>
-<script src="main.js?v=map1"></script>
+<script src="data.js?v=heads1"></script>
+<script src="main.js?v=heads1"></script>
 </body>
 </html>

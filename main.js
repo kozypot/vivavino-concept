@@ -143,11 +143,11 @@
     $('#iDesc').textContent = w.d; $('#iNotes').innerHTML = w.k ? `<b>${t('Во вкусе', 'Note')}:</b> ${w.k}` : '';
     $('#iPrice').textContent = lei(w.p);
     $('#iIllus').hidden = !ILLUS.has(id);
-    const sweet = w.t !== 's' ? '' : /extra\s*brut|ebrut/i.test(w.n + id) ? t('Extra Brut — очень сухое.', 'Extra Brut — foarte sec.')
-      : /extra[\s-]*dry/i.test(w.n) ? t('Extra Dry — чуть слаще, чем Brut.', 'Extra Dry — puțin mai dulce decât Brut.')
-      : /brut/i.test(w.n) ? t('Brut — сухое.', 'Brut — sec.')
-      : /\bdolce\b/i.test(w.n) ? t('Dolce — сладкое.', 'Dolce — dulce.')
-      : /\bdry\b/i.test(w.n) ? t('Dry — заметно слаще, чем Brut.', 'Dry — vizibil mai dulce decât Brut.') : '';
+    const sweet = w.t !== 's' ? '' : /extra\s*brut|ebrut/i.test(w.n + id) ? t('Extra Brut: очень сухое.', 'Extra Brut: foarte sec.')
+      : /extra[\s-]*dry/i.test(w.n) ? t('Extra Dry: чуть слаще, чем Brut.', 'Extra Dry: puțin mai dulce decât Brut.')
+      : /brut/i.test(w.n) ? t('Brut: сухое.', 'Brut: sec.')
+      : /\bdolce\b/i.test(w.n) ? t('Dolce: сладкое.', 'Dolce: dulce.')
+      : /\bdry\b/i.test(w.n) ? t('Dry: заметно слаще, чем Brut.', 'Dry: vizibil mai dulce decât Brut.') : '';
     $('#iSweet').textContent = sweet; $('#iSweet').hidden = !sweet;
     sheet($('#item'), true);
   }
@@ -236,7 +236,7 @@
   const OCC = [
     [t('Свидание', 'Întâlnire'), ['torse-doc-075l', 'cartizze-superiore-075', 'falceri-prosecco-rose-extra-dry'], t('Нежные игристые для двоих, среди них розовое.', 'Spumante delicate pentru doi, printre ele și rosé.')],
     [t('Подарок', 'Cadou'), ['alne-doc-15l-lemn', 'cortebra-amarone-riserva-075l', 'paolo-vettoretti-ebrut'], t('Магнум в деревянной коробке, амароне ризерва или фирменный кюве семьи.', 'Magnum în cutie de lemn, Amarone Riserva sau cuvée-ul semnătură al familiei.')],
-    [t('Большая компания', 'Companie mare'), ['saomi-doc-3l-lemn', 'brunei-docg-6l', 'casalforte-soave-3l'], t('Большие форматы: одна бутылка — на весь стол.', 'Formate mari: o singură sticlă pentru toată masa.')],
+    [t('Большая компания', 'Companie mare'), ['saomi-doc-3l-lemn', 'brunei-docg-6l', 'casalforte-soave-3l'], t('Большие форматы: одна бутылка на весь стол.', 'Formate mari: o singură sticlă pentru toată masa.')],
     [t('К пасте и мясу', 'La paste și carne'), ['montegradella-valpolicella-classico-superiore', 'il-preciso-075l', 'cortebra-amarone-della-valpolicella-075l'], t('Красные из Венето: от бархатного до мощного.', 'Roșii din Veneto: de la catifelat la puternic.')],
     [t('К десерту', 'La desert'), ['falceri-moscato-spumante-dolce', 'serrai-075l', 'cartizze-superiore-075'], t('Сладкое москато и мягкие игристые с фруктами.', 'Moscato dulce și spumante blânde, bune cu fructe.')],
     [t('Просто пятница', 'Pur și simplu vineri'), ['saomi-doc-075l', 'falceri-prosecco-brut', 'riondo-garda-frizzante'], t('Лёгкое, свежее и недорогое.', 'Ușor, proaspăt și accesibil.')]];

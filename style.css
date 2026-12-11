@@ -233,7 +233,7 @@ main{position:relative;z-index:2}
 .sz.on img{filter:drop-shadow(0 0 16px rgba(231,204,146,.6)) brightness(1.12)}
 .size-info{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;margin-top:26px;min-height:120px}
 .size-info h3{font:600 34px/1 var(--serif);grid-column:1/-1}
-.size-info h3 em{color:var(--gold)}
+.size-info h3 em{color:inherit;font-style:normal}
 .size-info p{color:var(--dim)}
 .size-info .pr{font:600 28px/1 var(--serif);color:var(--gold);text-align:right}
 .size-info .btn{grid-column:1/-1;justify-self:start;min-height:46px;margin-top:8px}
@@ -463,3 +463,11 @@ body:has(.sheet.on) .toast.act{top:calc(14px + env(safe-area-inset-top));bottom:
 /* the last lines of the footer stay above the bottom menu */
 @media (max-width:899px){.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media (min-width:600px) and (max-width:899px){.v-photo{aspect-ratio:16/9}}
+
+/* headings: one colour, lowercase, short */
+section h2{text-transform:lowercase}
+section h2{font-size:clamp(46px,12.5vw,84px);line-height:1}
+.contacts .v-info h2{font-size:clamp(46px,14vw,92px)}
+@media (max-width:379px){section h2{font-size:42px}}
+/* the heading must clear the fixed header */
+.pick{padding-top:104px}
