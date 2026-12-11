@@ -226,11 +226,15 @@ main{position:relative;z-index:2}
 .sizes{padding:40px 0 110px}
 .lineup{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:min(62vw,300px);margin-top:46px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative}
 .sz{flex:var(--w) 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:10px;min-width:30px}
-.sz img{display:block;width:100%;height:var(--h);object-fit:contain;object-position:center bottom;transform-origin:bottom center;transform:scaleY(.05);opacity:0;filter:drop-shadow(0 0 7px rgba(244,236,227,.16));transition:transform .9s var(--ease) var(--dl),opacity .4s var(--dl),filter .3s}
-.lineup.in .sz img{transform:none;opacity:1}
+.sz img{display:block;width:100%;height:var(--h);object-fit:contain;object-position:center bottom;opacity:0;filter:brightness(.5) saturate(.8);transition:opacity .7s ease var(--dl),filter .35s ease}
+.lineup.in .sz img{opacity:1}
 .sz span{font:600 11px/1 var(--sans);color:var(--dim);letter-spacing:.04em;white-space:nowrap}
 .sz.on span{color:var(--gold)}
-.sz.on img{filter:drop-shadow(0 0 16px rgba(231,204,146,.6)) brightness(1.12)}
+.sz.on img{filter:none}
+.sz:hover img{filter:brightness(.85)}
+.sz.on:hover img{filter:none}
+.sz span{padding-bottom:5px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.sz.on span{border-bottom-color:var(--gold)}
 .size-info{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;margin-top:26px;min-height:120px}
 .size-info h3{font:600 34px/1 var(--serif);grid-column:1/-1}
 .size-info h3 em{color:inherit;font-style:normal}
@@ -238,7 +242,7 @@ main{position:relative;z-index:2}
 .size-info .pr{font:600 28px/1 var(--serif);color:var(--gold);text-align:right}
 .size-info .btn{grid-column:1/-1;justify-self:start;min-height:46px;margin-top:8px}
 .size-info.swap{animation:swap .45s var(--ease)}
-@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+@keyframes swap{from{opacity:0}}
 
 /* ---------- 4b. pick by occasion ---------- */
 .pick{padding:30px 0 110px}
