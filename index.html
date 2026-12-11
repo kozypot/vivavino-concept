@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fix1">
+<link rel="stylesheet" href="style.css?v=fix2">
 <link rel="preload" as="image" href="img/sabre/001.webp">
 </head>
 <body class="reel-page">
@@ -55,6 +55,7 @@
       <p class="sub" data-ro="Vinuri italiene și&nbsp;bar în&nbsp;centrul Chișinăului">Итальянские вина и&nbsp;бар в&nbsp;центре Кишинёва</p>
       <p class="ctas"><a class="btn gold" href="#catalog" data-ro="Alege un vin">Выбрать вино</a><a class="btn ghost" href="#bar" data-ro="Barul nostru">Наш бар</a></p>
     </div>
+    <a class="early" href="#catalog" data-ro="Alege un vin ↓">Выбрать вино ↓</a>
     <p class="hint" id="hint"><span data-ro="Derulează — deschidem cu sabia">Листайте — откроем саблей</span><i aria-hidden="true"></i></p>
   </div>
 </section>
@@ -95,7 +96,8 @@
   <div class="wrap">
     <p class="eyebrow dark" data-ro="Vinotecă">Винотека</p>
     <h2 data-ro="Catalog">Каталог</h2>
-    <div class="chips" id="chips" role="group" aria-label="Фильтр каталога" data-ro-aria-label="Filtru catalog"></div>
+    <a class="to-pick" href="#pick" data-ro="Nu știi ce să iei? Alegem în 10 secunde →">Не знаете, что взять? Подберём за 10 секунд →</a>
+    <div class="chipbar"><div class="chips" id="chips" role="group" aria-label="Фильтр каталога" data-ro-aria-label="Filtru catalog"></div></div>
     <label class="sort"><span data-ro="Sortare">Сортировка</span><select id="sort"><option value="" data-ro="Implicită">Как в каталоге</option><option value="up" data-ro="Mai ieftine întâi">Сначала дешевле</option><option value="down" data-ro="Mai scumpe întâi">Сначала дороже</option></select></label>
     <div class="grid" id="grid"></div>
   </div>
@@ -122,7 +124,6 @@
       <ul class="facts">
         <li><b data-ro="Italia">Италия</b><span data-ro="doar vinuri italiene">только итальянские вина</span></li>
         <li><b data-ro="9&nbsp;l">9&nbsp;л</b><span data-ro="cea mai mare sticlă">самая большая бутылка</span></li>
-        <li><b>18+</b><span data-ro="doar pentru adulți">только для взрослых</span></li>
       </ul>
     </div>
     <div class="bar-photos">
@@ -138,7 +139,7 @@
   <div class="wrap">
     <h2 data-ro="Adună-i pe ai tăi,<br><em>noi&nbsp;deschidem</em>">Соберите своих&nbsp;—<br><em>мы&nbsp;откроем</em></h2>
     <p class="lead" data-ro="Degustare, zi de naștere sau o seară cu colegii. Spune-ne câți sunteți și&nbsp;când, iar noi alegem vinurile.">Дегустация, день рождения или вечер для коллег. Расскажите, сколько вас и&nbsp;когда, — подберём вина под ваш вечер.</p>
-    <p class="ctas"><a class="btn gold" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Scrie pe Telegram">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069" data-ro="Sună-ne">Позвонить</a></p>
+    <p class="ctas"><a class="btn gold" id="evening" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Scrie pe Telegram">Написать в Telegram</a><a class="btn ghost" href="tel:+37369303069" data-ro="Sună-ne">Позвонить</a></p>
   </div>
 </section>
 
@@ -175,6 +176,7 @@
     <ul class="c-items" id="cItems"></ul>
     <div class="c-total"><span data-ro="Total">Итого</span><b id="cTotal">0 лей</b></div>
     <div class="c-send" id="cSend">
+      <p class="c-hint" data-ro="Lista comenzii se copiază singură. Dacă în Telegram câmpul e gol, doar lipește-o.">Список заказа скопируется сам. Если в Telegram поле пустое, просто вставьте его.</p>
       <a class="btn gold wide" id="checkout" href="https://t.me/+37369303069" target="_blank" rel="noopener" data-ro="Trimite comanda pe Telegram">Отправить заказ в Telegram</a>
       <a class="btn ghost wide" href="tel:+37369303069" data-ro="Comandă prin telefon">Заказать по телефону</a>
       <p class="c-note" id="cNote" role="status" hidden></p>
@@ -195,6 +197,7 @@
       <p class="i-vol" id="iVol"></p>
       <p class="i-desc" id="iDesc"></p>
       <p class="i-notes" id="iNotes"></p>
+      <p class="i-sweet" id="iSweet" hidden></p>
       <div class="i-buy"><b id="iPrice"></b><button class="btn gold" id="iAdd" data-ro="Adaugă în coș">В корзину</button></div>
     </div>
   </div>
@@ -211,7 +214,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=fix1"></script>
-<script src="main.js?v=fix1"></script>
+<script src="data.js?v=fix2"></script>
+<script src="main.js?v=fix2"></script>
 </body>
 </html>

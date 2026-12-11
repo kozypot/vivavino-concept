@@ -4,6 +4,8 @@
   const d = document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const SECTIONS = ['pop', 'sparkling', 'pick', 'catalog', 'sizes', 'bar', 'contacts'];
+
   /* ---------- language ---------- */
   const asked = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('vvLang'); } catch {}
@@ -23,6 +25,9 @@
     b.onclick = () => {
       const next = ro ? 'ru' : 'ro';
       try { localStorage.setItem('vvLang', next); } catch {}
+      // remember the section we are in, so the other language opens at the same place
+      const at = [...SECTIONS].reverse().find(id => d.getElementById(id).getBoundingClientRect().top <= 80);
+      if (at && at !== 'pop') try { sessionStorage.setItem('vvAt', JSON.stringify([at, d.getElementById(at).getBoundingClientRect().top])); } catch {}
       const u = new URL(location.href); u.searchParams.set('lang', next); u.hash = ''; location.replace(u);
     };
   });
@@ -52,13 +57,19 @@
   const rc = $('#reelCv'), ctx = rc.getContext('2d'), N = 60, STRIKE = 27, frames = [];
   let want = reduce ? N - 1 : 0;
   const paint = () => { for (let i = want; i >= 0; i--) if (frames[i] && frames[i].complete && frames[i].naturalWidth) { ctx.drawImage(frames[i], 0, 0, rc.width, rc.height); return; } };
-  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { if (i <= want) paint(); }; im.src = `img/sabre/${String(i + 1).padStart(3, '0')}.webp`; }
+  for (let i = 0; i < N; i++) { const im = new Image(); frames.push(im); im.onload = () => { if (i <= want) paint(); }; }
+  const load = i => { frames[i].src = `img/sabre/${String(i + 1).padStart(3, '0')}.webp`; };
+  // every second frame first: a slow connection gets the whole motion early, then the in-betweens
+  for (let i = 0; i < N; i += 2) load(i);
+  for (let i = 1; i < N; i += 2) load(i);
 
   const catalogEl = $('#catalog');
   function scroll() {
     const r = pop.getBoundingClientRect(), span = pop.offsetHeight - innerHeight;
     const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    top.classList.toggle('solid', r.bottom < innerHeight * .4);
+    top.classList.toggle('solid', r.bottom < innerHeight - 8);
+    const here = [...SECTIONS].reverse().find(id => d.getElementById(id).getBoundingClientRect().top <= innerHeight * .4);
+    $$('.nav a').forEach(a => { if (a.hash === '#' + here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     hint.classList.toggle('gone', p > .04);
     dock.classList.toggle('on', r.bottom < innerHeight * .4);
     // the glass turns light while the cream catalogue is underneath it
@@ -72,39 +83,54 @@
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('resize', scroll);
 
+  const shortName = w => (w.b && w.n.toLowerCase().startsWith(w.b.toLowerCase() + ' ') ? w.n.slice(w.b.length + 1) : w.n);
+
   /* ---------- sparkling rail ---------- */
   const FEAT = ['brunei-docg-075', 'torse-doc-075l', 'cartizze-superiore-075', 'falceri-prosecco-brut', 'saomi-doc-02l', 'paolo-vettoretti-ebrut', 'tittoni-075l', 'brunei-docg-9l'];
   $('#rail').innerHTML = FEAT.map(id => byId[id]).filter(Boolean).map(w =>
-    `<button class="rcard" data-open="${w.id}"><div class="pic"><img src="${img(w)}" alt="${w.n}" loading="lazy"></div><h3>${w.n.replace('La Tordera ', '')}</h3><div class="meta"><span>${w.v}</span><b>${lei(w.p)}</b></div></button>`).join('');
+    `<button class="rcard" data-open="${w.id}"><div class="pic"><img src="${img(w)}" alt="${w.n}" loading="lazy"></div><small>${w.b || ''}</small><h3>${shortName(w)}</h3><div class="meta"><span>${w.v}</span><b>${lei(w.p)}</b></div></button>`).join('');
 
   $$('[data-rail]').forEach(b => b.onclick = () => $('#rail').scrollBy({ left: +b.dataset.rail * $('#rail').clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
 
   /* ---------- catalog ---------- */
-  const CH_ = [['all', t('Все вина', 'Toate vinurile')], ['s', t('Игристое', 'Spumante')], ['r', t('Красное', 'Roșii')], ['wp', t('Белое и розе', 'Albe și rosé')], ['big', t('Большие бутылки', 'Sticle mari')], ['a', t('Бокалы и аксессуары', 'Pahare și accesorii')], ['g', t('Подарки', 'Cadouri')]];
-  let cur = 'all', showAll = false;
+  const CH_ = [['all', t('Все вина', 'Toate vinurile')], ['s', t('Игристое', 'Spumante')], ['g', t('Подарки', 'Cadouri')], ['r', t('Красное', 'Roșii')], ['wp', t('Белое и розе', 'Albe și rosé')], ['big', t('Большие бутылки', 'Sticle mari')], ['a', t('Бокалы и аксессуары', 'Pahare și accesorii')]];
+  // F13: the catalogue grows twelve at a time instead of all at once
+  let cur = 'all', shown = 12, cart = {};
   const fit = (w, c) => c === 'all' ? 'srwp'.includes(w.t) : c === 'big' ? !!w.big : c === 'wp' ? (w.t === 'w' || w.t === 'p') : w.t === c;
   $('#chips').innerHTML = CH_.map(([k, l]) => `<button class="chip${k === cur ? ' on' : ''}" data-chip="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
+  try { cart = JSON.parse(localStorage.getItem('vvCart') || '{}'); } catch {}
   $('#sort').addEventListener('change', () => renderGrid());
   function renderGrid() {
     $$('[data-more]').forEach(x => x.remove());
     const dir = $('#sort').value, list = W.filter(w => fit(w, cur));
     if (dir) list.sort((a, b) => dir === 'up' ? a.p - b.p : b.p - a.p);
-    const lim = showAll ? list.length : 12;
+    const lim = Math.min(shown, list.length);
     $('#grid').innerHTML = list.slice(0, lim).map((w, i) =>
-      `<article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
+      `<article class="card" data-card="${w.id}" style="animation-delay:${Math.min(i % 12, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}${/дерев|lemn/i.test(w.v) ? t(' · дерево', ' · lemn') : /картон|carton/i.test(w.v) ? t(' · картон', ' · carton') : ''}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
        <h3>${w.n}</h3><p class="v">${w.v || w.b || '&nbsp;'}</p><div class="row"><b>${lei(w.p)}</b><button class="add" data-add="${w.id}" aria-label="${t('В корзину', 'Adaugă în coș')}: ${w.n}">+</button></div></article>`).join('')
-      + (list.length > lim ? `<button class="btn ghost more" data-more>${t('Показать все', 'Arată toate')} (${list.length})</button>` : '');
+      + (list.length > lim ? `<button class="btn ghost more" data-more>${t('Показать ещё', 'Arată mai multe')} (${list.length - lim})</button>` : '');
     const m = $('[data-more]'); if (m) $('#grid').after(m);
+    markCards();
   }
+  // F32: a card that is already in the cart shows how many
+  function markCards() {
+    $$('#grid .add').forEach(b => { const n = cart[b.dataset.add]; if (b.classList.contains('done')) return; b.textContent = n ? n : '+'; b.classList.toggle('has', !!n); });
+  }
+  // after picking a filter deep in the list, start the new list from its top
+  function toListTop() { const g = $('#grid'); if (g.getBoundingClientRect().top < 0) g.scrollIntoView({ behavior: 'instant' }); }
   d.addEventListener('click', e => {
     const c = e.target.closest('[data-chip]');
-    if (c) { cur = c.dataset.chip; showAll = false; $$('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); const row = $('#chips'); row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); $$('[data-more]').forEach(x => x.remove()); renderGrid(); return; }
-    if (e.target.closest('[data-more]')) { showAll = true; $$('[data-more]').forEach(x => x.remove()); renderGrid(); return; }
+    if (c) { cur = c.dataset.chip; shown = 12; $$('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); const row = $('#chips'); row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); renderGrid(); toListTop(); return; }
+    if (e.target.closest('[data-more]')) { const first = shown; shown += 12; renderGrid(); const nx = $$('#grid .card .pic')[first]; if (nx) nx.focus({ preventScroll: true }); return; }
+    const go = e.target.closest('[data-goto]');
+    if (go) { goTo(go.dataset.goto); return; }
     const a = e.target.closest('[data-add]');
-    if (a) { addToCart(a.dataset.add); a.classList.add('done'); a.textContent = '✓'; setTimeout(() => { a.classList.remove('done'); a.textContent = '+'; }, 1200); return; }
+    if (a) { a.classList.add('done'); a.textContent = '✓'; addToCart(a.dataset.add); setTimeout(() => { a.classList.remove('done'); markCards(); }, 1200); return; }
     const o = e.target.closest('[data-open]');
     if (o) { openItem(o.dataset.open); return; }
     if (e.target.closest('[data-close]')) { closeSheets(); return; }
+    const card = e.target.closest('[data-card]');
+    if (card && !e.target.closest('button, a')) openItem(card.dataset.card);
   });
   renderGrid();
 
@@ -113,17 +139,22 @@
   function openItem(id) {
     const w = byId[id]; if (!w) return; openId = id;
     $('#iImg').src = img(w); $('#iImg').alt = w.n;
-    $('#iBrand').textContent = w.b || ''; $('#iBrand').hidden = !w.b; $('#iName').textContent = w.n; $('#iVol').textContent = w.v;
+    $('#iBrand').textContent = w.b || ''; $('#iBrand').hidden = !w.b; $('#iName').textContent = shortName(w); $('#iVol').textContent = w.v;
     $('#iDesc').textContent = w.d; $('#iNotes').innerHTML = w.k ? `<b>${t('Во вкусе', 'Note')}:</b> ${w.k}` : '';
     $('#iPrice').textContent = lei(w.p);
     $('#iIllus').hidden = !ILLUS.has(id);
+    const sweet = w.t !== 's' ? '' : /extra\s*brut|ebrut/i.test(w.n + id) ? t('Extra Brut — очень сухое.', 'Extra Brut — foarte sec.')
+      : /extra[\s-]*dry/i.test(w.n) ? t('Extra Dry — чуть слаще, чем Brut.', 'Extra Dry — puțin mai dulce decât Brut.')
+      : /brut/i.test(w.n) ? t('Brut — сухое.', 'Brut — sec.')
+      : /\bdolce\b/i.test(w.n) ? t('Dolce — сладкое.', 'Dolce — dulce.')
+      : /\bdry\b/i.test(w.n) ? t('Dry — заметно слаще, чем Brut.', 'Dry — vizibil mai dulce decât Brut.') : '';
+    $('#iSweet').textContent = sweet; $('#iSweet').hidden = !sweet;
     sheet($('#item'), true);
   }
   $('#iAdd').onclick = () => { if (openId) addToCart(openId); closeSheets(); };
 
   /* ---------- cart (kept in the browser for the draft) ---------- */
-  let cart = {}, order = '';
-  try { cart = JSON.parse(localStorage.getItem('vvCart') || '{}'); } catch {}
+  let order = '';
   const save = () => { try { localStorage.setItem('vvCart', JSON.stringify(cart)); } catch {} };
   function addToCart(id) {
     cart[id] = (cart[id] || 0) + 1; save(); paintCart();
@@ -134,7 +165,7 @@
     const ids = Object.keys(cart).filter(id => byId[id] && cart[id] > 0);
     const n = ids.reduce((s, id) => s + cart[id], 0), sum = ids.reduce((s, id) => s + cart[id] * byId[id].p, 0);
     const nb = $('#cartN'); nb.textContent = n; nb.classList.toggle('on', n > 0);
-    $('#cItems').innerHTML = ids.length ? ids.map(id => { const w = byId[id]; return `<li><img src="${img(w)}" alt=""><div><p class="nm">${w.n}</p><p class="pr">${w.v ? w.v + ' · ' : ''}${lei(w.p)}</p></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="${t('Меньше', 'Mai puțin')}">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="${t('Больше', 'Mai mult')}">+</button></div></li>`; }).join('') : `<li class="c-empty">${t('Пока пусто. Начните с игристого 🥂', 'Coșul e gol. Începe cu un spumant 🥂')}</li>`;
+    $('#cItems').innerHTML = ids.length ? ids.map(id => { const w = byId[id]; return `<li><img src="${img(w)}" alt=""><div><p class="nm">${w.n}</p><p class="pr">${w.v ? w.v + ' · ' : ''}${lei(w.p)}</p></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="${t('Меньше', 'Mai puțin')}">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="${t('Больше', 'Mai mult')}">+</button></div></li>`; }).join('') : `<li class="c-empty">${t('Пока пусто.', 'Coșul e gol.')}<button class="btn gold" data-goto="sparkling">${t('Посмотреть игристое', 'Vezi spumantele')}</button></li>`;
     $('#cTotal').textContent = lei(sum);
     $('.c-total').hidden = !ids.length;
     $('#cartBtn').setAttribute('aria-label', t('Корзина', 'Coș') + (n ? `: ${n}` : ''));
@@ -143,15 +174,16 @@
     $('#checkout').href = 'https://t.me/+37369303069' + (order ? '?text=' + encodeURIComponent(order) : '');
     $('#cNote').hidden = true;
     const dn = $('#dockN'); dn.textContent = n; dn.classList.toggle('on', n > 0);
+    markCards();
   }
-  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) delete cart[id]; save(); paintCart(); const back = $(`#cItems [data-q="${id}"][data-d="${q.dataset.d}"]`) || $('#cart .x'); back.focus({ preventScroll: true }); });
+  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) { delete cart[id]; toast(t('Убрали из корзины', 'Scos din coș'), t('Вернуть', 'Anulează'), () => { cart[id] = 1; save(); paintCart(); }); } save(); paintCart(); const back = $(`#cItems [data-q="${id}"][data-d="${q.dataset.d}"]`) || $('#cart .x'); back.focus({ preventScroll: true }); });
   $('#cartBtn').onclick = $('#dockCart').onclick = () => { $('#cNote').hidden = true; sheet($('#cart'), true); };
   // the link opens Telegram with the message filled in; the clipboard copy is the safety net
   $('#checkout').addEventListener('click', () => {
     const note = $('#cNote');
-    const show = t => { note.textContent = t; note.hidden = false; };
+    const show = t => { note.textContent = t; note.hidden = false; note.scrollIntoView({ block: 'nearest' }); };
     const manual = () => show(t('Если сообщение не появилось в Telegram, продиктуйте заказ по телефону:\n', 'Dacă mesajul nu apare în Telegram, dictează comanda la telefon:\n') + order);
-    if (navigator.clipboard) navigator.clipboard.writeText(order).then(() => show(t('Список заказа скопирован. Если в Telegram поле пустое, просто вставьте его.', 'Lista comenzii a fost copiată. Dacă în Telegram câmpul e gol, doar lipește-o.')), manual); else manual();
+    if (navigator.clipboard) navigator.clipboard.writeText(order).then(() => show(t('Скопировано ✓', 'Copiat ✓')), manual); else manual();
   });
   paintCart();
 
@@ -160,7 +192,7 @@
   let opener = null;
   const behind = () => [$('main'), top, dock];
   function sheet(el, on) {
-    if (on) { opener = d.activeElement; $('#toast').classList.remove('on'); }
+    if (on) { opener = d.activeElement; $('#toast').classList.remove('on', 'act'); }
     el.classList.toggle('on', on); el.setAttribute('aria-hidden', String(!on)); d.body.classList.toggle('locked', on);
     behind().forEach(x => x.inert = on);
     if (on) { el.querySelector('.x').focus({ preventScroll: true }); if (!(history.state && history.state.s)) history.pushState({ s: 1 }, ''); }
@@ -170,7 +202,15 @@
   function closeSheets() { hideAll(); if (history.state && history.state.s) history.back(); }
   addEventListener('popstate', hideAll);
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('.sheet.on')) closeSheets(); });
-  let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+  let tt;
+  function toast(s, label, undo) {
+    const el = $('#toast'); el.textContent = s;
+    el.classList.toggle('act', !!undo);
+    if (undo) { const b = d.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { undo(); el.classList.remove('on', 'act'); }; el.append(b); }
+    el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on', 'act'), undo ? 5000 : 1800);
+  }
+  // close any sheet first, then travel (history.back is asynchronous)
+  function goTo(id) { const open = $('.sheet.on'); if (open) closeSheets(); setTimeout(() => d.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), open ? 120 : 0); }
 
   /* ---------- bottle sizes: real formats they sell ---------- */
   const SIZES = [
@@ -203,11 +243,20 @@
   $('#occ').innerHTML = OCC.map((o, i) => `<button data-occ="${i}" class="${i ? '' : 'on'}">${o[0]}</button>`).join('');
   function showOcc(i) {
     $$('#occ button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
-    $('#picks').innerHTML = OCC[i][1].map(id => byId[id]).filter(Boolean).map((w, k) => `<button class="pk" data-open="${w.id}" style="animation-delay:${k * 70}ms"><div class="pic"><img src="${img(w)}" alt="" loading="lazy"></div><h3>${w.n.replace('La Tordera ', '')}</h3><b>${lei(w.p)}</b></button>`).join('') + `<p class="pk-why">${OCC[i][2]}</p>`;
+    $('#picks').innerHTML = OCC[i][1].map(id => byId[id]).filter(Boolean).map((w, k) => `<button class="pk" data-open="${w.id}" style="animation-delay:${k * 70}ms"><div class="pic"><img src="${img(w)}" alt="" loading="lazy"></div><small>${w.b || ''}</small><h3>${shortName(w)}</h3><span class="vol">${w.v}</span><b>${lei(w.p)}</b></button>`).join('') + `<p class="pk-why">${OCC[i][2]}</p>` + (i === 1 ? `<button class="pk-more" data-gifts>${t('Подарочные коробки и наборы →', 'Cutii și seturi cadou →')}</button>` : '');
   }
-  $('#occ').addEventListener('click', e => { const b = e.target.closest('[data-occ]'); if (b) showOcc(+b.dataset.occ); });
+  $('#occ').addEventListener('click', e => { const b = e.target.closest('[data-occ]'); if (!b) return; showOcc(+b.dataset.occ); $('#picks').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+  $('#picks').addEventListener('click', e => { if (!e.target.closest('[data-gifts]')) return; $('[data-chip="g"]').click(); goTo('catalog'); });
   showOcc(0);
 
+  $('#evening').href = 'https://t.me/+37369303069?text=' + encodeURIComponent(t('Здравствуйте! Хотим провести вечер у вас.\nНас будет: \nДата: ', 'Bună ziua! Vrem să organizăm o seară la voi.\nSuntem: \nData: '));
+  // F28: the full logo carries a Russian tagline, so the Romanian page uses the mark and the name
+  if (ro) $$('img[src="img/logo.svg"]').forEach(i => { i.src = 'img/logo-glass.svg'; i.classList.add('mark'); const n = d.createElement('p'); n.className = 'mark-name'; n.textContent = 'VivaVino'; i.after(n); i.alt = ''; });
+
   /* ---------- go ---------- */
+  try {
+    const at = JSON.parse(sessionStorage.getItem('vvAt') || 'null'); sessionStorage.removeItem('vvAt');
+    if (at) { const put = () => scrollTo({ top: d.getElementById(at[0]).getBoundingClientRect().top + scrollY - at[1], behavior: 'instant' }); put(); addEventListener('load', () => { put(); scroll(); }, { once: true }); }
+  } catch {}
   scroll();
 })();
