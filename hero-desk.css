@@ -45,3 +45,7 @@
   .bar-txt h2{font-size:clamp(70px,8vw,140px)}
   .bar-txt .lead{margin-top:14px;max-width:none;color:#F4ECE3;font-size:clamp(20px,1.5vw,26px)}
 }
+
+/* «Есть повод?»: свечение плавно гаснет сверху и снизу, без полосы; меньше пустоты до фото */
+.evening{background:radial-gradient(90% 50% at 50% 50%,rgba(181,18,27,.4),rgba(181,18,27,.16) 55%,rgba(181,18,27,0) 100%);padding-bottom:70px}
+.contacts{background:transparent;padding-top:40px}
