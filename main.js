@@ -167,9 +167,8 @@
     { n: t('Иеровоам', 'Ieroboam'), v: t('3 л', '3 l'), h: 69, id: 'saomi-doc-3l-lemn', g: t('24 бокала', '24 de pahare') },
     { n: t('Мафусаил', 'Matusalem'), v: t('6 л', '6 l'), h: 86, id: 'brunei-docg-6l', g: t('48 бокалов', '48 de pahare') },
     { n: t('Салманазар', 'Salmanazar'), v: t('9 л', '9 l'), h: 100, id: 'brunei-docg-9l', g: t('72 бокала', '72 de pahare') }];
-  const BOT = '<path d="M25 0h10v10c0 28 3 38 12 58 8 18 11 27 11 46v79c0 4-3 7-7 7H9c-4 0-7-3-7-7v-79c0-19 3-28 11-46 9-20 12-30 12-58z" fill="#16231c"/><path d="M24 0h12v44c-4 2-8 2-12 0z" fill="#d8b36a"/><path d="M8 120c14-4 30-4 44 0v30c-14-4-30-4-44 0z" fill="#8e1520"/><path d="M18 70c-5 12-7 22-7 40" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>';
   const lineup = $('#lineup');
-  lineup.innerHTML = SIZES.map((s, i) => `<button class="sz${i === 5 ? ' on' : ''}" data-size="${i}" aria-pressed="${i === 5}" aria-label="${s.n} ${s.v}" style="--h:calc(${s.h}% - 26px);--dl:${i * 90}ms"><svg viewBox="0 0 60 190" aria-hidden="true">${BOT}</svg><span>${s.v}</span></button>`).join('');
+  lineup.innerHTML = SIZES.map((s, i) => `<button class="sz${i === 5 ? ' on' : ''}" data-size="${i}" aria-pressed="${i === 5}" aria-label="${s.n} ${s.v}" style="--w:${s.h};--h:calc(${s.h}% - 26px);--dl:${i * 90}ms"><img src="${img(byId[s.id])}" alt="" decoding="async"><span>${s.v}</span></button>`).join('');
   function showSize(i) {
     const s = SIZES[i], w = byId[s.id], box = $('#sizeInfo');
     $$('.sz').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
