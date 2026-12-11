@@ -78,8 +78,11 @@
   let cur = 'all', showAll = false;
   const fit = (w, c) => c === 'all' ? 'srwp'.includes(w.t) : c === 'big' ? !!w.big : c === 'wp' ? (w.t === 'w' || w.t === 'p') : w.t === c;
   $('#chips').innerHTML = CH_.map(([k, l]) => `<button class="chip${k === cur ? ' on' : ''}" data-chip="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
+  $('#sort').addEventListener('change', () => renderGrid());
   function renderGrid() {
-    const list = W.filter(w => fit(w, cur)), lim = showAll ? list.length : 12;
+    const dir = $('#sort').value, list = W.filter(w => fit(w, cur));
+    if (dir) list.sort((a, b) => dir === 'up' ? a.p - b.p : b.p - a.p);
+    const lim = showAll ? list.length : 12;
     $('#grid').innerHTML = list.slice(0, lim).map((w, i) =>
       `<article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}</span>` : ''}</button>
        <h3>${w.n}</h3><p class="v">${w.v || w.b || '&nbsp;'}</p><div class="row"><b>${lei(w.p)}</b><button class="add" data-add="${w.id}" aria-label="${t('В корзину', 'Adaugă în coș')}: ${w.n}">+</button></div></article>`).join('')

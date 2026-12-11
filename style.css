@@ -130,7 +130,9 @@ main{position:relative;z-index:2}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(29,14,16,.18);font:600 14px/1 var(--sans);color:#3a2326;transition:background .2s,color .2s,border-color .2s}
 .chip.on{background:#1D0E10;color:var(--cream);border-color:#1D0E10}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;margin-top:30px}
+.sort{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;font:600 13px/1 var(--sans);color:#6d575a}
+.sort select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 36px 0 14px;border:1px solid rgba(29,14,16,.18);border-radius:999px;font:600 16px/1 var(--sans);color:#1D0E10;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231D0E10' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;margin-top:18px}
 @media (min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:34px 22px}}
 .card{text-align:left;display:flex;flex-direction:column;animation:cardin .5s var(--ease) both}

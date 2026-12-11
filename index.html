@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="preload" as="image" href="img/reel/001.webp">
 </head>
 <body class="reel-page">
@@ -96,6 +96,7 @@
     <p class="eyebrow dark" data-ro="Vinotecă">Винотека</p>
     <h2 data-ro="Catalog">Каталог</h2>
     <div class="chips" id="chips" role="group" aria-label="Фильтр каталога" data-ro-aria-label="Filtru catalog"></div>
+    <label class="sort"><span data-ro="Sortare">Сортировка</span><select id="sort"><option value="" data-ro="Implicită">Как в каталоге</option><option value="up" data-ro="Mai ieftine întâi">Сначала дешевле</option><option value="down" data-ro="Mai scumpe întâi">Сначала дороже</option></select></label>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -210,6 +211,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js?v=5"></script>
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
