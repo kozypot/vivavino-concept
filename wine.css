@@ -18,3 +18,8 @@ section h2{text-transform:none}
   .top.solid,.dock{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(76,13,21,.68)}
   .top.solid.light,.dock.light{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0)) rgba(247,241,233,.72)}
 }
+
+/* размеры: все бутылки видны сразу, выбранную показывает золотая подпись;
+   мягкий свет сзади, чтобы тёмное стекло не сливалось с фоном */
+.sz img,.sz:hover img,.sz.on img{filter:none}
+.lineup{background:radial-gradient(closest-side,rgba(180,56,70,.48),rgba(180,56,70,.22) 55%,rgba(180,56,70,0))}
