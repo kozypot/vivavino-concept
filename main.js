@@ -34,9 +34,7 @@
 
   const W = (window.VV || []).map(w => ro ? { ...w, ...(window.VV_RO || {})[w.id] } : w), byId = Object.fromEntries(W.map(w => [w.id, w]));
   const lei = n => n.toLocaleString(ro ? 'ro-RO' : 'ru-RU') + t(' лей', ' lei');
-  // TEST MODE: orders go to the developer's Telegram. For launch set this to 'https://t.me/+37369303069' (the shop).
-  const ORDER_TO = 'https://t.me/dissonaatee';
-  const BOT = 'vivavino_bot'; // the order bot's @name without @; empty = old direct link
+  const BOT = 'vivavino_bot'; // the order bot, @name without @
   // these have only the producer's logo on the shop's site: show an honest "no photo yet" card instead
   const NOPHOTO = new Set(['cutie-cadou-pentru-2-sticle-si-lumanare', 'cutie-cadou-din-carton-pentru-sticla-075l-doc', 'cutie-cadou-din-carton-pentru-1-sticla-docg', 'frapiera-metalica-la-tordera-1-sticla', 'frapiera-alba-din-acril-la-tordera-1-sticla', 'frapiera-din-acril-la-tordera-4-sticle', 'dop-ermetic-pentru-vin-spumant-la-tordera', 'lada-din-lemn-la-tordera-6-sticle']);
   // one photo is shared by different glass sets and decanters
@@ -122,7 +120,7 @@
     $('#grid').innerHTML = list.slice(0, lim).map((w, i) =>
       `<article class="card" data-card="${w.id}" style="${i < keep ? 'animation:none' : `animation-delay:${Math.min(i % 12, 8) * 40}ms`}"><button class="pic" data-open="${w.id}" aria-label="${w.n}"><img src="${img(w)}" alt="" loading="lazy">${w.big ? `<span class="tag">${w.v.split(' ·')[0]}${/дерев|lemn/i.test(w.v) ? t(' · дерево', ' · lemn') : /картон|carton/i.test(w.v) ? t(' · картон', ' · carton') : ''}</span>` : ''}${ILLUS.has(w.id) ? `<span class="illus">${t('фото для примера', 'foto orientativă')}</span>` : ''}</button>
        <h3>${shortName(w)}</h3><p class="v">${[shortName(w) !== w.n ? w.b : '', w.v].filter(Boolean).join(' · ') || '&nbsp;'}</p><div class="row"><b>${lei(w.p)}</b>${addBtn(w)}</div></article>`).join('')
-      + (list.length ? '' : `<p class="none">${t('Ничего не нашли. Попробуйте другое название.', 'Nu am găsit nimic. Încearcă alt nume.')}</p>`)
+      + (list.length ? '' : `<div class="none"><p>${t('Ничего не нашли.', 'Nu am găsit nimic.')}</p><button class="btn ghost" data-reset>${t('Сбросить поиск', 'Șterge căutarea')}</button><a href="https://t.me/${BOT}">${t('Спросить нас в Telegram', 'Întreabă-ne pe Telegram')}</a></div>`)
       + (list.length > lim ? `<button class="btn ghost more" data-more>${t('Показать ещё', 'Arată mai multe')} (${list.length - lim})</button>` : '');
     const m = $('[data-more]'); if (m) $('#grid').after(m);
     markCards();
@@ -137,6 +135,7 @@
     const c = e.target.closest('[data-chip]');
     if (c) { cur = c.dataset.chip; shown = 12; $('#q').value = ''; $$('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); const row = $('#chips'); row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); renderGrid(); toListTop(); return; }
     if (e.target.closest('[data-more]')) { const first = shown; shown += 12; renderGrid(first); const nx = $$('#grid .card .pic')[first]; if (nx) nx.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-reset]')) { $('#q').value = ''; renderGrid(); return; }
     const go = e.target.closest('[data-goto]');
     if (go) { goTo(go.dataset.goto); return; }
     const a = e.target.closest('[data-add]');
@@ -180,37 +179,39 @@
     const ids = Object.keys(cart).filter(id => byId[id] && cart[id] > 0);
     const n = ids.reduce((s, id) => s + cart[id], 0), sum = ids.reduce((s, id) => s + cart[id] * byId[id].p, 0);
     const nb = $('#cartN'); nb.textContent = n; nb.classList.toggle('on', n > 0);
-    $('#cItems').innerHTML = ids.length ? ids.map(id => { const w = byId[id]; return `<li><img src="${img(w)}" alt=""><div><p class="nm">${shortName(w)}</p><p class="pr">${shortName(w) !== w.n ? w.b + ' · ' : ''}${w.v ? w.v + ' · ' : ''}${lei(w.p)}</p></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="${t('Меньше', 'Mai puțin')}">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="${t('Больше', 'Mai mult')}">+</button></div></li>`; }).join('') : `<li class="c-empty">${t('Пока пусто.', 'Coșul e gol.')}<button class="btn gold" data-goto="sparkling">${t('Посмотреть игристое', 'Vezi spumantele')}</button></li>`;
+    $('#cItems').innerHTML = ids.length ? ids.map(id => { const w = byId[id]; return `<li><img src="${img(w)}" alt=""><div><p class="nm">${shortName(w)}</p><p class="pr">${shortName(w) !== w.n ? w.b + ' · ' : ''}${w.v ? w.v.replace(' ', '\u00a0') + ' · ' : ''}${lei(w.p)}</p></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="${t('Меньше', 'Mai puțin')}">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="${t('Больше', 'Mai mult')}">+</button></div></li>`; }).join('') : `<li class="c-empty">${t('Пока пусто.', 'Coșul e gol.')}<button class="btn gold" data-goto="sparkling">${t('Посмотреть игристое', 'Vezi spumantele')}</button></li>`;
     $('#cTotal').textContent = lei(sum);
     $('#cPay').hidden = !ids.length;
-    $('#cBulk').hidden = n <= 24;
+    $('#cBulk').hidden = n <= 24 || ids.length > 20;
     $('#cartBtn').setAttribute('aria-label', t('Корзина', 'Coș') + (n ? `: ${n}` : ''));
     $('#cSend').hidden = !ids.length;
     order = ids.length ? t('Здравствуйте! Хочу заказать:\n', 'Bună ziua! Aș dori să comand:\n') + ids.map(id => { const w = byId[id]; return `• ${w.n}${w.v ? ', ' + w.v : ''} — ${cart[id]} ${t('шт.', 'buc.')} × ${lei(w.p)}`; }).join('\n') + `\n${t('Итого', 'Total')}: ${lei(sum)}` : '';
     // with the bot, the order travels as a short code: version, then (position in data.js, quantity) pairs
     const pairs = ids.length <= 20 ? ids.flatMap(id => [W.findIndex(x => x.id === id), Math.min(99, cart[id])]) : [];
-    const code = pairs.length && !pairs.includes(-1) ? btoa(String.fromCharCode(1, ...pairs)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
-    $('#checkout').href = BOT && code ? 'https://t.me/' + BOT + '?start=' + code : ORDER_TO + (order ? '?text=' + encodeURIComponent(order) : '');
+    const code = pairs.length && !pairs.includes(-1) ? btoa(String.fromCharCode(ro ? 2 : 1, ...pairs)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
+    // more than 20 different wines do not fit in a link: say so and offer the phone instead of changing the route silently
+    const big = ids.length > 20, ck = $('#checkout');
+    ck.href = big ? 'tel:+37369303069' : 'https://t.me/' + BOT + '?start=' + code;
+    ck.textContent = big ? t('Позвонить и заказать', 'Sună și comandă') : t('Отправить заказ в Telegram', 'Trimite comanda pe Telegram');
+    ck.toggleAttribute('target', !big); if (!big) ck.target = '_blank';
+    $('#cBig').hidden = !big;
     $('#cNote').hidden = true;
     const dn = $('#dockN'); dn.textContent = n; dn.classList.toggle('on', n > 0);
     markCards();
   }
-  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + +q.dataset.d); if (!cart[id]) { delete cart[id]; toast(t('Убрали из корзины', 'Scos din coș'), t('Вернуть', 'Anulează'), () => { cart[id] = 1; save(); paintCart(); }, 'undo'); } save(); paintCart(); const back = $(`#cItems [data-q="${id}"][data-d="${q.dataset.d}"]`) || $('#cart .x'); back.focus({ preventScroll: true }); });
+  $('#cItems').addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; const id = q.dataset.q; cart[id] = Math.min(99, Math.max(0, (cart[id] || 0) + +q.dataset.d)); if (!cart[id]) { delete cart[id]; toast(t('Убрали из корзины', 'Scos din coș'), t('Вернуть', 'Anulează'), () => { cart[id] = 1; save(); paintCart(); }, 'undo'); } save(); paintCart(); const back = $(`#cItems [data-q="${id}"][data-d="${q.dataset.d}"]`) || $('#cart .x'); back.focus({ preventScroll: true }); });
   function openCart() { $('#cNote').hidden = true; $('#toast').classList.remove('on', 'act'); sheet($('#cart'), true); }
   $('#cartBtn').onclick = $('#dockCart').onclick = openCart;
   // the link opens Telegram with the message filled in; the clipboard copy is the safety net
+  // the bot holds the order from here on; the page only says what to do next and offers to clear the cart
   $('#checkout').addEventListener('click', () => {
+    if ($('#checkout').href.startsWith('tel:')) return;
     const note = $('#cNote');
-    const button = (label, run) => { const b = d.createElement('button'); b.type = 'button'; b.className = 'btn ghost wide'; b.textContent = label; b.onclick = run; return b; };
-    const show = (text, copied) => {
-      note.textContent = text; note.hidden = false;
-      const again = button(t('Скопировать ещё раз', 'Copiază din nou'), () => navigator.clipboard && navigator.clipboard.writeText(order).then(() => { again.textContent = t('Скопировано ✓', 'Copiat ✓'); }));
-      if (copied) note.append(again);
-      note.append(button(t('Очистить корзину', 'Golește coșul'), () => { cart = {}; save(); paintCart(); $('#cart .x').focus({ preventScroll: true }); }));
-      note.scrollIntoView({ block: 'nearest' });
-    };
-    const manual = () => show(t('Если сообщение не появилось в Telegram, продиктуйте заказ по телефону:\n', 'Dacă mesajul nu apare în Telegram, dictează comanda la telefon:\n') + order, false);
-    if (navigator.clipboard) navigator.clipboard.writeText(order).then(() => show(t('Остался один шаг: в Telegram нажмите «Отправить». Если поле пустое, вставьте текст, он уже скопирован.', 'A mai rămas un pas: în Telegram apasă „Trimite”. Dacă câmpul e gol, lipește textul, e deja copiat.'), true), manual); else manual();
+    note.textContent = t('Заказ ждёт вас в Telegram: нажмите «Подтвердить». Не открылось? Позвоните: +373 693 03 069.', 'Comanda te așteaptă în Telegram: apasă „Confirmă”. Nu s-a deschis? Sună: +373 693 03 069.');
+    const clear = d.createElement('button'); clear.type = 'button'; clear.className = 'btn ghost wide';
+    clear.textContent = t('Я подтвердил(а), очистить корзину', 'Am confirmat, golește coșul');
+    clear.onclick = () => { cart = {}; save(); paintCart(); $('#cart .x').focus({ preventScroll: true }); };
+    note.append(clear); note.hidden = false; note.scrollIntoView({ block: 'nearest' });
   });
   paintCart();
 
@@ -278,7 +279,7 @@
   showOcc(0);
   markCards();
 
-  $('#evening').href = ORDER_TO + '?text=' + encodeURIComponent(t('Здравствуйте! Хотим провести вечер у вас.\nНас будет: \nДата: ', 'Bună ziua! Vrem să organizăm o seară la voi.\nSuntem: \nData: '));
+  $('#evening').href = 'https://t.me/' + BOT + '?start=' + (ro ? 'ev2' : 'ev1');
   // F28: the full logo carries a Russian tagline, so the Romanian page uses the mark and the name
   if (ro) $$('img[src="img/logo.svg"]').forEach(i => { i.src = 'img/logo-glass.svg'; i.classList.add('mark'); const n = d.createElement('p'); n.className = 'mark-name'; n.textContent = 'VivaVino'; i.after(n); i.alt = ''; });
 

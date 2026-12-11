@@ -91,3 +91,13 @@
   .chipbar{top:calc(64px + env(safe-area-inset-top))}
 }
 @media (max-width:340px){.dock span{font-size:10px;letter-spacing:-.01em}}
+
+/* критик 11.12 (вечер): пустой поиск, сдвиг кнопки закрытия, узкие цели, ландшафт */
+.none{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.none a{color:#8a1a22;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.none p{margin:0}
+.sheet#cart .x{position:absolute;top:14px;right:14px;margin:0}
+#cart .sheet-in{position:relative}
+#cItems li{padding-right:6px}
+.nav a{min-width:44px;justify-content:center;padding:0 6px}
+@media (orientation:landscape) and (max-height:500px){.chipbar{position:static}}
