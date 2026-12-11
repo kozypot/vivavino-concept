@@ -31,3 +31,17 @@
   .bar-photos .ph.b{border-radius:12px 12px 22px 12px;order:3}
   .bar-photos .ph.c{border-radius:12px 12px 12px 22px;order:2}
 }
+
+/* Наш бар на компьютере: стена из фото от края до края, заголовок поверх */
+@media (min-width:900px){
+  .bar{padding:0}
+  .bar .bar-grid{display:block;position:relative;max-width:none;padding:0}
+  .bar-photos{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:max(520px,100svh);gap:3px;height:auto}
+  .bar-photos .ph{position:static;width:auto;height:100%;min-height:0;aspect-ratio:auto;box-shadow:none;border:0;border-radius:0}
+  .bar-photos .ph.a img{object-position:40% 50%}
+  .bar-photos .ph.b{order:3}
+  .bar-photos .ph.c{order:2}
+  .bar-txt{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:200px 5vw 56px;background:linear-gradient(180deg,transparent,rgba(30,3,7,.78) 55%,rgba(30,3,7,.92));pointer-events:none}
+  .bar-txt h2{font-size:clamp(70px,8vw,140px)}
+  .bar-txt .lead{margin-top:14px;max-width:none;color:#F4ECE3;font-size:clamp(20px,1.5vw,26px)}
+}
