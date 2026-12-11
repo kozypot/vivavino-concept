@@ -1,0 +1,93 @@
+/* Правки по критике 11.12 (вечер). Подключается последним. */
+
+/* F24: переход сразу к каталогу с клавиатуры */
+.skip{position:absolute;left:12px;top:-100px;z-index:60;padding:12px 18px;border-radius:999px;background:#F4ECE3;color:#1D0E10;font-weight:600}
+.skip:focus{top:calc(10px + env(safe-area-inset-top))}
+
+/* F28: обычная тень вместо золотого свечения */
+.btn.gold{box-shadow:0 10px 22px -14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* F18: на телефоне первая кнопка тоже золотая */
+.early{border:0;background:linear-gradient(180deg,#F4DFA9,#D9B26A);color:#2A1307}
+
+/* F23: бегущую строку можно остановить пальцем или мышью */
+.makers:hover .track,.makers:active .track{animation-play-state:paused}
+
+/* F27, F25: крупнее цели нажатия и мелкий текст */
+#occ button{min-height:44px}
+.brand{min-height:44px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.rcard small,.pk small{font-size:12px}
+.sz span{font-size:12px}
+.dock span{font-size:12px}
+@media (max-width:379px){.dock span{font-size:11px}.sz span{font-size:11px}}
+
+/* F17 */
+.rail-nav button:disabled{opacity:.3;cursor:default;background:none}
+
+/* F13: «+» прямо на карточках рекомендаций */
+.rcard{cursor:pointer}
+.rcard button.pic{width:100%;padding:0;cursor:pointer}
+.rcard .meta{gap:10px;align-items:flex-end}
+.rcard .meta>div{display:flex;flex-direction:column;gap:6px}
+.pk{cursor:pointer}
+.pk button.pic{width:100%;padding:0;cursor:pointer}
+.pk-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
+.pk .pk-row b{margin:0;padding:0}
+
+/* F22: на телефоне подборка строками, названия читаются целиком */
+@media (max-width:599px){
+  .picks{grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;gap:10px}
+  .picks .pk{display:grid;grid-template-columns:82px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:14px;padding:12px 12px 12px 8px}
+  .pk .pic{grid-column:1;grid-row:1/5;height:100%;min-height:128px}
+  .pk small{grid-column:2;margin-top:0}
+  .pk h3{grid-column:2;font-size:16px}
+  .pk .vol{grid-column:2}
+  .pk .pk-row{grid-column:2;align-self:end}
+  .pk .pk-row b{font-size:16px}
+  .picks .pk-why,.picks .pk-more{grid-row:auto;grid-column:1;position:static;max-width:none}
+}
+
+/* F16: поиск */
+.search{display:block;width:100%;max-width:420px;min-height:48px;margin-top:16px;padding:0 18px;border-radius:999px;border:1px solid rgba(29,14,16,.2);background:#fff;color:#1D0E10;font:500 16px/1 var(--sans);-webkit-appearance:none;appearance:none}
+.search::placeholder{color:#7a6266}
+.none{grid-column:1/-1;padding:24px 0;color:#6b5357}
+
+/* F7: итог и кнопка заказа всегда на виду */
+.c-pay{position:sticky;z-index:2;bottom:calc(-26px - env(safe-area-inset-bottom));margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 14px;background:#38090F}
+.c-pay[hidden]{display:none}
+.c-pay .c-total{margin:18px 0 12px}
+.c-send{margin-top:6px;padding-bottom:4px}
+.c-note .btn{margin-top:10px;white-space:normal}
+@media (min-width:760px){.c-pay{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}}
+
+/* F1: самые узкие телефоны, заголовок в одну строку */
+@media (max-width:340px) and (orientation:portrait){
+  .line1,.line2{font-size:30px;white-space:nowrap;padding:0 8px}
+  .where{top:calc(104px + env(safe-area-inset-top) + 30px);font-size:13px;padding:0 10px}
+  .hint{top:calc(148px + env(safe-area-inset-top) + 30px)}
+}
+
+/* F2, F3: телефон боком. Видео во всю высоту без рамки, нижнее меню убрано, разделы в шапке */
+@media (orientation:landscape) and (max-height:500px){
+  .scene{--left:6vw;background:radial-gradient(75% 105% at 82% 55%,#541012 0%,#43090d 38%,#2A060B 78%)}
+  .reel{left:auto;right:0;top:auto;bottom:0;height:118svh;width:calc(118svh * .5625);max-width:none;border-radius:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 18%,#000 40%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 18%,#000 40%)}
+  .reel canvas{object-position:50% 100%}
+  .line1,.line2{left:var(--left);right:auto;padding:0;text-align:left;white-space:nowrap;font-size:min(6vw,40px);z-index:1}
+  .line1{top:84px}
+  .line2{top:130px}
+  .where{left:var(--left);right:auto;padding:0;text-align:left;top:140px;font-size:15px;z-index:1}
+  .early{left:var(--left);right:auto;transform:none;top:184px;bottom:auto}
+  .hint{left:var(--left);right:auto;top:auto;bottom:16px;padding:0}
+  .after{left:var(--left);right:auto;top:190px;bottom:auto;padding:0;text-align:left;z-index:1}
+  .after .ctas{justify-content:flex-start}
+  .dock{display:none}
+  .toast{bottom:16px}
+  .contacts{padding-bottom:30px}
+  .foot{padding-bottom:0}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:640px){
+  .nav{display:flex;gap:18px;font-size:14px}
+  .chipbar{top:calc(64px + env(safe-area-inset-top))}
+}
+@media (max-width:340px){.dock span{font-size:10px;letter-spacing:-.01em}}

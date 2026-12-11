@@ -1,5 +1,5 @@
 /* Первый экран на компьютере: видео без рамки во всю высоту справа, текст крупной группой по центру слева. */
-@media (min-aspect-ratio:1/1) and (min-width:1024px) and (min-height:501px){
+@media (min-aspect-ratio:1/1) and (min-width:800px) and (min-height:501px){
   .scene{--fs:clamp(52px,min(6.4vw,12svh),132px);--left:7vw;--y:calc(50svh - var(--fs) * 1.75);
     background:radial-gradient(75% 105% at 82% 55%,#541012 0%,#43090d 38%,#2A060B 78%)}
   .reel{left:auto;right:0;top:auto;bottom:0;height:114svh;width:calc(114svh * .5625);max-width:none;border-radius:0;
