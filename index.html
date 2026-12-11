@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fix2">
+<link rel="stylesheet" href="style.css?v=map1">
 <link rel="preload" as="image" href="img/sabre/001.webp">
 </head>
 <body class="reel-page">
@@ -129,7 +129,7 @@
     <div class="bar-photos">
       <figure class="ph a"><img src="img/bar1.webp" alt="Барная стойка VivaVino" data-ro-alt="Barul VivaVino" loading="lazy" width="1100" height="826"></figure>
       <figure class="ph b"><img src="img/bar3.webp" alt="Красные полки с вином" data-ro-alt="Rafturi roșii cu vin" loading="lazy" width="960" height="1280"></figure>
-      <figure class="ph c"><img src="img/bar2.webp" alt="Зал бара" data-ro-alt="Sala barului" loading="lazy" width="959" height="1280"></figure>
+      <figure class="ph c"><img src="img/bar4.webp" alt="Стена с винными полками" data-ro-alt="Perete cu rafturi de vin" loading="lazy" width="993" height="1280"></figure>
     </div>
   </div>
 </section>
@@ -145,17 +145,15 @@
 
 <!-- 6. КОНТАКТЫ -->
 <section class="contacts" id="contacts">
-  <div class="wrap c-grid">
-    <div>
-      <p class="eyebrow" data-ro="Te așteptăm">Приходите</p>
-      <h2 data-ro="Chișinău,<br><em>str.&nbsp;Șciusev,&nbsp;56</em>">Кишинёв,<br><em>ул.&nbsp;Щусева,&nbsp;56</em></h2>
-      <p class="lead" data-ro="Programul îl afli la&nbsp;telefon sau pe&nbsp;Instagram.">Часы работы подскажем по&nbsp;телефону и&nbsp;в&nbsp;Instagram.</p>
-    </div>
-    <div class="c-links">
-      <a href="tel:+37369303069"><span data-ro="Telefon">Телефон</span><b>+373 693 03 069</b></a>
-      <a href="https://t.me/+37369303069" target="_blank" rel="noopener"><span>Telegram</span><b data-ro="Comandă sau întreabă">Заказать и спросить</b></a>
-      <a href="https://www.instagram.com/_vivavino/" target="_blank" rel="noopener"><span>Instagram</span><b>@_vivavino</b></a>
-      <a href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener"><span data-ro="Hartă">Карта</span><b data-ro="Vezi traseul">Построить маршрут</b></a>
+  <div class="wrap visit">
+    <figure class="v-photo"><img src="img/bar2.webp" alt="Зал VivaVino: красные кресла у окна" data-ro-alt="Sala VivaVino: fotolii roșii la fereastră" loading="lazy" width="959" height="1280"></figure>
+    <div class="v-info">
+      <h2 data-ro="șciusev,&nbsp;56">щусева,&nbsp;56</h2>
+      <p class="v-city" data-ro="în centrul Chișinăului">в центре Кишинёва</p>
+      <div class="v-map"><iframe id="map" title="Карта: VivaVino, ул. Щусева, 56" data-ro-title="Hartă: VivaVino, str. Șciusev, 56" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="btn gold v-go" href="https://www.google.com/maps/search/?api=1&query=VivaVino%2C%20str.%20Alexei%20%C8%98ciusev%2056%2C%20Chi%C8%99in%C4%83u" target="_blank" rel="noopener" data-ro="Cum ajungi">Как добраться</a>
+      <a class="v-tel" href="tel:+37369303069">+373 693 03 069</a>
+      <p class="v-links"><a href="https://t.me/+37369303069" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/_vivavino/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
   </div>
   <footer class="foot wrap">
@@ -214,7 +212,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data.js?v=fix2"></script>
-<script src="main.js?v=fix2"></script>
+<script src="data.js?v=map1"></script>
+<script src="main.js?v=map1"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
     d.title = 'VivaVino — totul începe cu prosecco';
     $('meta[name="description"]').content = 'Vinuri italiene și bar în centrul Chișinăului. Prosecco La Tordera, Falceri, amarone, pahare și cadouri.';
     $$('[data-ro]').forEach(e => e.innerHTML = e.dataset.ro);
-    for (const a of ['aria-label', 'alt']) $$('[data-ro-' + a + ']').forEach(e => e.setAttribute(a, e.getAttribute('data-ro-' + a)));
+    for (const a of ['aria-label', 'alt', 'title']) $$('[data-ro-' + a + ']').forEach(e => e.setAttribute(a, e.getAttribute('data-ro-' + a)));
   }
   $$('[data-lang]').forEach(b => {
     b.textContent = ro ? 'RU' : 'RO';
@@ -252,6 +252,8 @@
   $('#evening').href = 'https://t.me/+37369303069?text=' + encodeURIComponent(t('Здравствуйте! Хотим провести вечер у вас.\nНас будет: \nДата: ', 'Bună ziua! Vrem să organizăm o seară la voi.\nSuntem: \nData: '));
   // F28: the full logo carries a Russian tagline, so the Romanian page uses the mark and the name
   if (ro) $$('img[src="img/logo.svg"]').forEach(i => { i.src = 'img/logo-glass.svg'; i.classList.add('mark'); const n = d.createElement('p'); n.className = 'mark-name'; n.textContent = 'VivaVino'; i.after(n); i.alt = ''; });
+
+  $('#map').src = 'https://www.google.com/maps?q=' + encodeURIComponent('VivaVino, str. Alexei Șciusev 56, Chișinău') + '&z=16&output=embed&hl=' + (ro ? 'ro' : 'ru');
 
   /* ---------- go ---------- */
   try {
